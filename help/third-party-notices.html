@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Help for Spark Points Export: export points, lines and elements from Navisworks Manage.">
+<title>Third-party notices - Spark Points Export</title>
+<link rel="icon" href="../assets/icon-120.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Points Export</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../#support">Support</a></nav></div></header>
+<main class="page">
+<h1>Third-party notices</h1>
+<p class="muted">Spark Points Export for Navisworks Manage</p>
+<p>The app contains these open source libraries and, for coordinate systems, the data named at the end. The code of the libraries is merged into <code>SparkNavisworksPoints.Cad.dll</code>; they are used to write DWG and DXF files. All are under the MIT License, reproduced below.</p>
+
+<h2>ACadSharp 3.8.67, with CSMath and CSUtilities</h2>
+<p>By Albert Domenech, <a href="https://github.com/DomCR/ACadSharp">github.com/DomCR/ACadSharp</a>. ACadSharp contains the code of his libraries CSMath and CSUtilities.</p>
+<h3>ACadSharp (and CSMath)</h3>
+<pre style="white-space:pre-wrap; font-family:Consolas, monospace; font-size:13.5px; background:var(--soft); padding:12px 14px; border-radius:6px;">MIT License
+
+Copyright (c) 2021 Albert Domenech
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+<h3>CSUtilities</h3>
+<pre style="white-space:pre-wrap; font-family:Consolas, monospace; font-size:13.5px; background:var(--soft); padding:12px 14px; border-radius:6px;">MIT License
+
+Copyright (c) 2020 Albert Domenech
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+
+<h2>.NET libraries</h2>
+<p>By the .NET Foundation and Contributors: System.Memory 4.6.3, System.Buffers 4.6.1, System.Numerics.Vectors 4.6.1 and System.Runtime.CompilerServices.Unsafe 6.1.2, <a href="https://github.com/dotnet/maintenance-packages">github.com/dotnet/maintenance-packages</a>.</p>
+<pre style="white-space:pre-wrap; font-family:Consolas, monospace; font-size:13.5px; background:var(--soft); padding:12px 14px; border-radius:6px;">The MIT License (MIT)
+
+Copyright (c) .NET Foundation and Contributors
+
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+<h2>EPSG Geodetic Parameter Dataset</h2>
+<p>The coordinate systems the app offers, and the parameters it converts coordinates with, are a subset of the EPSG Geodetic Parameter Dataset, version 12.029. The dataset is owned by the International Association of Oil and Gas Producers (IOGP) and is available at no charge: <a href="https://epsg.org">epsg.org</a>. Units and formats of parameters were converted with numeric equivalence. Where the dataset has no transformation to WGS 84 for a modern datum, the app uses it as equal to WGS 84 or ETRS89; that is not part of the dataset. The terms of use of the dataset:</p>
+<pre style="white-space:pre-wrap; font-family:Consolas, monospace; font-size:13.5px; background:var(--soft); padding:12px 14px; border-radius:6px;">                            EPSG dataset terms of use
+                              Revised 8 April 2016
+                        https://epsg.org/terms-of-use.html
+
+
+
+1. In this document the following definitions of terms apply:
+
+    * "Registry" means the EPSG Geodetic Parameter Registry;
+
+    * "EPSG Dataset" means EPSG Geodetic Parameter Dataset;
+
+    * "IOGP" means the International Association of Oil and Gas Producers,
+      incorporated in England as a company limited by guarantee (number 1832064);
+
+    * "EPSG Facilities" means the Registry, the EPSG Dataset (published through the Registry
+      or through a downloadable MS-Access file or through a set of SQL scripts that enable a
+      user to create an Oracle, MySQL, PostgreSQL or other database and populate that database
+      with the EPSG Dataset) and associated documentation consisting of the Release Notes and
+      Guidance Notes 7.1 and 7.2;
+
+    * "the data" means the geodetic parameter data and associated metadata, contained in the
+      EPSG Dataset; it also refers to any subset of data from the EPSG Dataset.
+
+
+2. The EPSG Facilities are published by IOGP at no charge. Distribution for profit is forbidden.
+
+3. The EPSG Facilities are owned by IOGP. They are compiled by the Geodetic Subcommittee of the
+   IOGP from publicly available and member-supplied information.
+
+4. In order to use the EPSG Facilities, you must agree to these Terms of Use. You may not use
+   the EPSG Facilities or any of them in whole or in part unless you agree to these Terms of Use.
+
+5. You can accept these Terms of Use by clicking the command button ‘Accept Terms’ upon registering
+   as a new user. You will also be required to accept any revised Terms of Use prior to using or
+   downloading any EPSG Facilities. You understand and agree that any use of the EPSG Facilities
+   or any of them, even if obtained without clicking acceptance, will be acceptance of these Terms
+   of Use.
+
+6. The data may be used, copied and distributed subject to the following conditions:
+
+    i.   Whilst every effort has been made to ensure the accuracy of the information contained
+         in the EPSG Facilities, neither the IOGP nor any of its members past present or future
+         warrants their accuracy or will, regardless of its or their negligence, assume liability
+         for any foreseeable or unforeseeable use made thereof, which liability is hereby excluded.
+         Consequently, such use is at your own risk. You are obliged to inform anyone to whom you
+         provide the EPSG Facilities of these Terms of Use.
+
+    ii.  DATA AND INFORMATION PROVIDED IN THE EPSG FACILITIES ARE PROVIDED "AS IS" WITHOUT WARRANTY
+         OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED
+         WARRANTIES OF MERCHANTABILITY AND/OR FITNESS FOR A PARTICULAR PURPOSE.
+
+    iii. The data may be included in any commercial package provided that any commerciality is
+         based on value added by the provider and not on a value ascribed to the EPSG Dataset
+         which is made available at no charge.
+
+    iv.  Ownership of the EPSG Dataset by IOGP must be acknowledged in any publication or
+         transmission (by whatever means) thereof (including permitted modifications).
+
+    v.   Subsets of information may be extracted from the dataset. Users are advised that
+         coordinate reference system and coordinate transformation descriptions are incomplete
+         unless all elements detailed as essential in IOGP Surveying and Positioning Guidance
+         Note 7-1 Annex A are included.
+
+    vi.  Essential elements should preferably be reproduced as described in the dataset.
+         Modification of parameter values is permitted as described in the table 1 to allow
+         change to the content of the information provided that numeric equivalence is achieved.
+         Numeric equivalence refers to the results of geodetic calculations in which the
+         parameters are used, for example (i) conversion of ellipsoid defining parameters,
+         or (ii) conversion of parameters between one and two standard parallel projection methods,
+         or (iii) conversion of parameters between 7-parameter geocentric transformation methods.
+
+    vii. No data that has been modified other than as permitted in these Terms of Use shall be
+         attributed to the EPSG Dataset.</pre>
+
+<h2>Names of the IFC classes</h2>
+<p>The list of IFC classes and predefined types was taken from the published IFC schemas of buildingSMART International, <a href="https://technical.buildingsmart.org/standards/ifc/">technical.buildingsmart.org</a>. The schemas themselves are not part of the app. The app is not certified by buildingSMART International.</p>
+
+<p><a href="index.html">Help</a></p>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Spark Points Export 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../#support">Support</a></p></div></footer>
+</body>
+</html>

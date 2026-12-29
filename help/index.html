@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Help for Spark Points Export: export points, lines and elements from Navisworks Manage.">
+<title>Help - Spark Points Export</title>
+<link rel="icon" href="../assets/icon-120.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Points Export</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../#support">Support</a></nav></div></header>
+<main class="page">
+<h1>Spark Points Export</h1>
+<p class="muted">Help for Navisworks Manage 2022 to 2027 &middot; version 1.0.0 &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="third-party-notices.html">Third-party notices</a></p>
+<p>Take coordinates out of the model: pick points, faces and edges or add whole elements, and export them to CSV, Excel, LandXML, DXF, DWG or IFC. And bring coordinates in: place the points of a text file in the model as spheres or cubes.</p>
+<p><a href="#start">Quick start</a> &middot; <a href="#points">Points</a> &middot; <a href="#faces">Faces</a> &middot; <a href="#lines">Edges</a> &middot; <a href="#elements">Elements</a> &middot; <a href="#lists">Lists</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#sets">Sets</a> &middot; <a href="#export">Export</a> &middot; <a href="#ifc">IFC</a> &middot; <a href="#systems">Coordinate systems</a> &middot; <a href="#place">Place</a> &middot; <a href="#units">Units</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
+
+<h2 id="start">Quick start</h2>
+<ol>
+<li>Open a model in Navisworks Manage.</li>
+<li>On the ribbon tab <b>Spark Points</b>, panel <b>Points Export</b>, click <b>Export Points</b>. The panel <b>Spark Points Export</b> opens. You can dock it like the other panels of Navisworks, and it stays open while you work in the model.</li>
+<li>On the main tab <b>Extract</b>, collect what you need: <b>Points</b>, <b>Faces</b>, <b>Edges</b>, <b>Elements</b>.</li>
+<li>Click <b>Export...</b>, choose the format and the options, and write the file.</li>
+</ol>
+<p>To put points of a text file into the model, use the main tab <b><a href="#place">Place</a></b>.</p>
+<p><kbd>F1</kbd> in the panel or a window of the app, <kbd>F1</kbd> with the pointer on its ribbon buttons, or the ribbon button <b>Help</b> opens this help in your browser. Without a network the copy installed with the app opens.</p>
+<p class="note"><b>Extract</b> only reads the model. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Place</b> is the only part of the app that changes the open model: it adds one IFC file with your points, after you chose where that file is saved.</p>
+
+<h2 id="points">Points</h2>
+<p>Turn on <b>Pick points</b> and choose what a click gives. While you move over the model, the point, edge or face that a click would take is shown.</p>
+<div class="scroll"><table>
+<tr><th>Choice</th><th>A click adds</th></tr>
+<tr><td>Click</td><td>One point where you click. It moves to a corner or an edge near the click; the <a href="#settings">settings</a> change that.</td></tr>
+<tr><td>Edge</td><td>The points of an edge of the model; with <b>Follow connected edges</b> also those of the edges that continue it.</td></tr>
+<tr><td>Face</td><td>The corners of a surface of the model.</td></tr>
+</table></div>
+<p>Points are named with the <b>Name prefix</b> and the <b>Next number</b>, which counts up. In the list you can change the name, the code (a free description, for example a survey code) and the coordinates: click the cell and type.</p>
+
+<h2 id="faces">Faces</h2>
+<p>Turn on <b>Pick faces</b> and click a surface. The list shows its area and its number of corners. With <b>Follow curved surfaces</b> a pipe or a terrain is one face up to its visible edges; without it you get only the flat piece you clicked.</p>
+
+<h2 id="lines">Edges</h2>
+<p>Turn on <b>Pick edges</b>. There are two ways.</p>
+<h3>Pick an edge</h3>
+<p>Click an edge of the model. With <b>Follow connected edges</b> the line continues along the edges that follow it, up to a corner of more than 45 degrees or a place where several edges meet. A closed edge, such as the rim of a pipe, gives a closed line.</p>
+<h3>Draw a line</h3>
+<p>Click the points of the line one after the other. It snaps to corners and edges as for points.</p>
+<div class="scroll"><table>
+<tr><th>Key</th><th>Button</th><th>What it does</th></tr>
+<tr><td><kbd>Enter</kbd> or right mouse button</td><td>Finish line</td><td>Ends the line</td></tr>
+<tr><td></td><td>Close</td><td>Ends the line and joins it to its first point</td></tr>
+<tr><td><kbd>Backspace</kbd></td><td>Undo point</td><td>Removes the last point</td></tr>
+<tr><td><kbd>Esc</kbd></td><td></td><td>Discards the line you are drawing</td></tr>
+</table></div>
+<p>Curves arrive as short straight pieces: Navisworks holds tessellated geometry, not true arcs.</p>
+
+<h2 id="elements">Elements</h2>
+<ol>
+<li>Select elements in the model view or in the <b>Selection Tree</b> of Navisworks.</li>
+<li>Click <b>Add selected elements</b>. A group or a file counts as one element.</li>
+</ol>
+<p><b>Add from sets...</b> adds the elements of the selection sets and search sets of the open file. A search set is searched at that moment.</p>
+<p>The visible geometry of an element, with everything below it in the selection tree, is read when you export. Hidden parts are left out. Large elements take time; a progress bar lets you cancel.</p>
+
+<h2 id="lists">The lists</h2>
+<ul>
+<li><b>Edit</b>: click a name, a code or a coordinate and type.</li>
+<li><b>Columns</b> are as wide as their texts; drag the border of a heading to change that. Click a heading to sort.</li>
+<li><b>Show all</b> zooms to the whole list, or to the selected rows when there are several.</li>
+<li><b>Renumber...</b>: new names for the selected rows or all rows, with prefix, first number, step, digits and suffix. The numbers follow the order of the list.</li>
+<li><b>Remove</b>: the icon at the end of a row, or <kbd>Delete</kbd> for the selected rows. <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Delete</kbd> empty the list. The model is not touched.</li>
+<li><b>Show in</b>: the units of the lists.</li>
+</ul>
+<p>If you open another model or close the file, points, faces and edges stay, because they are plain coordinates. Elements are removed, because they belong to the model: add them again, or save them in a set first.</p>
+
+<h2 id="settings">Settings</h2>
+<p>The gear at the bottom of the panel. Every change counts at once.</p>
+<ul>
+<li><b>Snap to</b>: a corner, a corner or an edge, or <i>Off</i>, which keeps the place on the surface you hit.</li>
+<li><b>Zoom to selected rows</b>: a row you click is shown in the model. <b>Names in the model</b>: the names beside the points, faces, edges and elements (at most 500 names at once).</li>
+<li><b>Columns with properties</b>: choose a list, click <b>+</b> and choose any properties of the elements. Each becomes a column of that list. For points, faces and edges it is the property of the element they were picked on. The columns are in CSV (columns <i>All</i>) and Excel files too.</li>
+<li><b>Recognise elements by</b>: what has to be the same so that an element of a saved set is found again after the model was updated. The normal choice is the ID (Revit, IFC) and the handle (AutoCAD, Civil 3D). You can also take the name, layer, position, size, or a property that is unique in your models, such as a mark. Everything ticked has to be the same; ID and handle count for the elements that have one.</li>
+</ul>
+
+<h2 id="sets">Sets</h2>
+<p><b>Sets...</b> keeps what is in the lists for another day. Choose the set at the top; its content is shown below.</p>
+<div class="scroll"><table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td>Plus</td><td>Saves what is in the lists as a new set: type a name and press <kbd>Enter</kbd></td></tr>
+<tr><td>Disk</td><td>Saves what is in the lists in the chosen set, in place of its old content</td></tr>
+<tr><td>Pencil, bin</td><td>Rename and delete the set</td></tr>
+<tr><td>Open</td><td>Replaces the lists with the set</td></tr>
+<tr><td>Add to lists</td><td>Puts the content after the rows of the lists. What is there already is not added again.</td></tr>
+<tr><td>Export...</td><td>Writes the set to a file and leaves the lists as they are</td></tr>
+</table></div>
+<h3 id="changes">What changed since the set was saved</h3>
+<p>The column <b>In the model</b> compares every row with the open model: <i>Unchanged</i>, <i>Not in the model</i>, or what is different, for example <i>Moved by 2 m</i>, another size, layer, name or property. <b>Only changes</b> hides the rest. A line below the set also tells when the lists have something that is not saved in it.</p>
+<ul>
+<li>When an NWC or NWD file is written again, for example from Revit or AutoCAD, and the NWF is opened or refreshed, elements are found by what you ticked under <a href="#settings">Recognise elements by</a>, also when they are at another place in the selection tree.</li>
+<li><b>Deleted elements</b> are reported and not opened. They stay in the saved set until you save it again.</li>
+<li><b>Changed elements</b> are opened as they are now: their geometry and properties always come from the model.</li>
+<li><b>Points, faces and edges</b> keep the coordinates they were picked at. When their element moved or changed, the row says so: pick them again if they should follow.</li>
+</ul>
+<p>Sets are files on your computer, in <code>%LocalAppData%\Spark\NavisworksPoints\Sets</code>. They are not part of the model.</p>
+
+<h2 id="export">Export</h2>
+<p>Choose what goes into the file with the lists <b>What</b>, <b>Faces as</b> and <b>Elements as</b>: tick what you need. Faces can be surfaces, outlines and corner points; elements can be <b>solids</b> (DXF, DWG), surfaces, edges, corner points and centre points (the centre of the box around the element); in any combination. What is not ticked is not exported. An existing file is only replaced when the new one has been written completely.</p>
+<div class="scroll"><table>
+<tr><th>Format</th><th>File</th><th>Points</th><th>Edges and outlines</th><th>Surfaces</th></tr>
+<tr><td>CSV</td><td>.csv</td><td>one row each</td><td>one row for each vertex</td><td>not in CSV</td></tr>
+<tr><td>Excel</td><td>.xlsx</td><td>rows in sheets</td><td>rows in sheets</td><td>not in Excel; the area of picked faces is listed</td></tr>
+<tr><td>LandXML 1.2</td><td>.xml</td><td>CgPoints</td><td>PlanFeatures</td><td>TIN surface for each face or element</td></tr>
+<tr><td>DXF, DWG</td><td>.dxf, .dwg</td><td>points, with their names as text</td><td>lines and 3D polylines</td><td>3D faces; elements also as solids</td></tr>
+<tr><td>IFC</td><td>.ifc</td><td>small spheres or cubes</td><td>curves</td><td>surfaces; closed elements are solids</td></tr>
+</table></div>
+
+<h3 id="csv">CSV</h3>
+<p>Choose the separator (semicolon, comma, tab or your own), the decimal sign, the order <b>X, Y, Z</b> or <b>Y, X, Z</b>, 0 to 6 decimals, headings, and the columns: <b>All</b> (with type, vertex, code, element, layer, source file and your columns with properties), <b>Name, coordinates, code (Civil 3D)</b>, or <b>Coordinates only</b>. <b>First row</b> shows how the file will look.</p>
+<div class="scroll"><table>
+<tr><th>Program</th><th>How it arrives</th></tr>
+<tr><td>Excel</td><td>A double click opens the file in columns when the separator and the decimal sign are those of your Windows. Otherwise use Data &gt; From Text/CSV.</td></tr>
+<tr><td>Civil 3D</td><td>Choose the columns <i>Name, coordinates, code (Civil 3D)</i>, the order Y, X, Z (northing, easting, elevation) and no headings, and import with <i>Insert &gt; Points from File</i> and a PNEZD point file format with the same separator.</td></tr>
+<tr><td>Other programs</td><td>A plain text table.</td></tr>
+</table></div>
+
+<h3 id="excel">Excel</h3>
+<p>One <code>.xlsx</code> file with a sheet for each kind of data. Coordinates are real numbers with their full value; Excel shows the number of decimals you chose. Excel does not need to be installed to write the file.</p>
+
+<h3 id="landxml">LandXML 1.2 for Civil 3D</h3>
+<p>Coordinates are written in the LandXML order <b>northing, easting, elevation</b>. If you chose a coordinate system, its name and EPSG number are in the file. In Civil 3D use <i>Insert &gt; LandXML</i>.</p>
+<div class="scroll"><table>
+<tr><th>In the app</th><th>In the file</th><th>In Civil 3D</th></tr>
+<tr><td>Points, centres and corners</td><td>CgPoints</td><td>COGO points</td></tr>
+<tr><td>Edges and outlines</td><td>PlanFeatures</td><td>3D polylines</td></tr>
+<tr><td>Surfaces of faces and elements</td><td>Surfaces (TIN), one for each</td><td>Surfaces</td></tr>
+</table></div>
+<p>A TIN surface has one height for each place. With <b>Only faces that look up</b> (the normal choice) walls and undersides are left out. To keep the whole solid, export DWG, DXF or IFC.</p>
+
+<h3 id="cad">DWG and DXF for AutoCAD</h3>
+<p>Choose the file version <b>AutoCAD 2018</b>, <b>2013</b> or <b>2000</b>. Older versions open in older programs.</p>
+<div class="scroll"><table>
+<tr><th>In the app</th><th>In AutoCAD / Civil 3D</th></tr>
+<tr><td>Points</td><td>Point objects, shown as crosses (<code>PDMODE</code> 3). With <b>Point names as text</b> the name stands beside each point.</td></tr>
+<tr><td>Edges and outlines</td><td>Lines and 3D polylines</td></tr>
+<tr><td>Elements as solids</td><td>3D solids with flat faces. Parts that are not closed become 3D faces, and the app tells you.</td></tr>
+<tr><td>Surfaces of faces and elements</td><td>3D faces</td></tr>
+<tr><td>Layers</td><td>Spark-Points, Spark-Labels, Spark-Edges, Spark-Faces, Spark-Elements; or the layers of the source files for faces, edges and elements</td></tr>
+<tr><td>Colours</td><td>Written with the objects and layers</td></tr>
+</table></div>
+<p>The text height is chosen from the size of the data (0 = automatic); you can also type it. DWG and DXF keep the full precision.</p>
+
+<h3 id="ifc">IFC</h3>
+<p>Choose the version: <b>IFC2x3</b>, <b>IFC4</b>, <b>IFC4x1</b>, <b>IFC4x2</b> or <b>IFC4x3</b>. IFC2x3 and IFC4 open in most programs. Every row of your lists becomes one object with its name, code, colour and properties. Points become spheres or cubes in the size you type. An element keeps the same GlobalId in every export, so other programs can compare two files.</p>
+<p><b>IFC settings...</b> decides what the objects are. The choices are remembered.</p>
+<h4>Classes</h4>
+<p>A rule says: when a property has this value, the row becomes this IFC class. For example <i>Category (Element) is Walls</i> becomes <i>IfcWall</i> with the predefined type <i>SHEAR</i>.</p>
+<ul>
+<li>Rules can be for all rows, or only for elements, faces, edges or points. For a point, face or edge the property is that of the element it was picked on. Name, code, layer and source file of the row can be used too.</li>
+<li>Conditions: is, is not, contains, starts with, is more than, is less than, has any value. The value list shows what your rows have.</li>
+<li>The first rule that fits counts; move rules with the arrows. Beside each rule stands how many rows it gets.</li>
+<li><b>Everything else</b> gets the classes at the bottom.</li>
+<li>A predefined type that the class does not have is written as the type of the object (ObjectType).</li>
+<li>When the version does not have a class, such as IfcKerb before IFC4x3, the next more general one is written, in the end IfcBuildingElementProxy. The window and the message after the export say so.</li>
+</ul>
+<h4>Properties</h4>
+<ul>
+<li><b>All properties of the elements</b> writes them as they are, with a property set for each category of Navisworks. Turn it off for small files, or when the file goes to others who should get only what you choose.</li>
+<li><b>Property set "Spark Points Export"</b>: name, code, element, layer, source file, and the coordinates of points.</li>
+<li><b>Add properties...</b>: give a property another property set, name and type, for example <i>Fire rating (Identity Data)</i> as <i>FireRating</i> in <i>Pset_WallCommon</i>. Lengths, areas and volumes are converted from the units of the source file. Leave the property set empty to fill Name, Description, ObjectType or Tag of the object.</li>
+</ul>
+<p>If a coordinate system is chosen, its EPSG number is in the file. Closed elements are solids with flat faces. Lines that belong to an element with surfaces are in the file, but some programs do not show them.</p>
+
+<h2 id="systems">Coordinate systems</h2>
+<p>You need this only when the file has to be in another coordinate system than the model. Otherwise leave <b>File system</b> at <i>Same as the model</i>: coordinates are then exported or placed as they are, with only their units converted.</p>
+<ol>
+<li><b>Model system</b>: choose the system the model is in. Navisworks does not know it. The app remembers it for this model.</li>
+<li><b>File system</b>: choose the system of the file you export, or of the text file you place.</li>
+</ol>
+<p>Choose your <b>country</b>: the window lists all its systems, with those that <b>fit your data</b> on top as suggestions. The search box finds systems by name, EPSG number or area. It shows where your data would be on the earth.</p>
+<p class="note">A suggestion is only a suggestion: numbers alone cannot tell the zone or the datum. Check the place, and ask the surveyor of the project when you are not sure.</p>
+<ul>
+<li><b>Heights only change their unit.</b> Height systems are not converted.</li>
+<li>When the datum changes, the app shows how accurate the conversion is. Programs that use the official grid files can be more exact. Do not set out from converted coordinates before you checked them against known points.</li>
+<li>Longitude and latitude can be exported to CSV and Excel only, with 8 decimals.</li>
+</ul>
+<p>The systems come from the EPSG Geodetic Parameter Dataset, owned by IOGP. See the <a href="third-party-notices.html">notices</a>.</p>
+
+<h2 id="place">Place: points of a text file in the model</h2>
+<ol>
+<li>On the main tab <b>Place</b>, click <b>Open file...</b> or drop a file on the tab. It is a text file with one point on each line: CSV, TXT, XYZ and similar. Save an Excel table as CSV first.</li>
+<li>The window <b>Reading settings</b> shows the first lines. The separator, the decimal sign and the columns are detected; correct them if needed. You can save the settings under a name for the next file of the same kind. Click <b>OK</b>.</li>
+<li>Check the points: they are shown over the model. <b>Show in the model</b> zooms to them. Lines that are not points are counted and the first one is explained.</li>
+<li>Choose <b>Sphere</b> or <b>Cube</b>, the size, and the units of the coordinates; if needed the <a href="#systems">coordinate systems</a>.</li>
+<li>Click <b>Place in model</b> and choose where the IFC file is saved.</li>
+</ol>
+<p>The app writes an IFC file with one object for each point and appends it to the open model, as Navisworks does with <i>Append</i>. Each object has the name, the coordinates, the unit and the source file of its point as properties. The points are part of the model for others only after you save it in Navisworks.</p>
+<ul>
+<li><b>Change the points</b>: place again and choose the same IFC file. The app asks, then replaces the points. Navisworks also reads other files of the model again if they changed.</li>
+<li><b>Take the points away</b>: delete the IFC file from the model in the Selection Tree of Navisworks. The file on the disk stays until you delete it.</li>
+<li>At most 100,000 points at once; the app asks above 10,000. Without a column for Z the points are at height 0.</li>
+</ul>
+
+<h2 id="units">Units and coordinates</h2>
+<ul>
+<li>Export in the <b>units of the model</b>, or in meters, centimeters, millimeters, kilometers, feet, US survey feet or inches. Check in Navisworks that the units of the appended files are right; the app converts from the units Navisworks reports.</li>
+<li>Coordinates are the <b>model coordinates as Navisworks shows them</b>, unless you choose another coordinate system for the file.</li>
+<li>Navisworks keeps geometry in single precision. Far from the origin, the last decimals are not exact.</li>
+</ul>
+
+<h2 id="trouble">Troubleshooting</h2>
+<h3 id="no-tab">The tab Spark Points does not appear</h3>
+<ul>
+<li>The app supports Navisworks <b>Manage</b> 2022 to 2027. Freedom is not supported and Simulate is not tested.</li>
+<li>Close all Navisworks windows and start Navisworks again after the installation.</li>
+<li>Check that the folder <code>Spark.NavisworksPoints.bundle</code> is in <code>%AppData%\Autodesk\ApplicationPlugins</code> (or the ApplicationPlugins folder used by the installer) with <code>PackageContents.xml</code> directly inside.</li>
+<li>If you copied the files by hand from a ZIP, Windows may have blocked them: right click the ZIP &gt; Properties &gt; Unblock, then unzip again.</li>
+<li>Right click on the ribbon and look at the list of tabs: the tab may be switched off.</li>
+</ul>
+<h3>Clicks do not add anything</h3>
+<p>Picking must be on. When you choose another tool of Navisworks (for example Select or Orbit), picking ends; turn it on again. Click on geometry, not on the background. For an edge, zoom in and click closer to it.</p>
+<h3>Add selected elements adds nothing</h3>
+<p>Select something first, in the view or the Selection Tree.</p>
+<h3>The export reports that an element has no geometry</h3>
+<p>Hidden parts are not exported, and not every object has faces or edges. Unhide it, or choose centre points.</p>
+<h3>A LandXML surface has holes or no walls</h3>
+<p>This is the TIN rule of one height for each place (see above). Use DWG, DXF or IFC for solids.</p>
+<h3>The file cannot be written</h3>
+<p>Close it in Excel, AutoCAD or Navisworks and export again, or choose another folder.</p>
+<h3>Objects in Civil 3D are far away or too small</h3>
+<p>Check the export units against the drawing units of Civil 3D, the order northing / easting for text files, and the coordinate systems.</p>
+<h3>The text file is read wrongly</h3>
+<p>Open <b>Settings...</b> on the tab Place: choose the separator, the decimal sign, the lines to skip, and what each column is. <b>Swap X and Y</b> helps when the points are mirrored to a far place.</p>
+<h3>Placed points are not where they belong</h3>
+<p>Check the units and the coordinate systems on the tab Place. If the app says that Navisworks did not put the points at their coordinates, look at <i>Options &gt; File Readers &gt; IFC</i> in Navisworks.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Hidden parts are not exported.</li>
+<li>Elements without an ID or a handle in the source file are found again only by their place in the selection tree, name and geometry.</li>
+<li>Curves are short straight pieces (tessellated geometry); source geometry has single precision.</li>
+<li>Coordinate systems: heights are not converted between height systems, and official grid files are not used.</li>
+<li>Very large elements and very many placed points take time.</li>
+<li>TIN surfaces leave out walls and undersides.</li>
+<li>Navisworks Freedom is not supported; Navisworks Simulate is not tested.</li>
+<li>The app is in English.</li>
+</ul>
+
+<h2 id="install">Install and uninstall</h2>
+<p>You need Navisworks Manage 2022 to 2027 on 64-bit Windows 10 or 11 with .NET Framework 4.8, which is part of Windows 11 and of Windows 10 since version 1903.</p>
+<p>Close Navisworks and run the installer from the Autodesk App Store. Windows may ask for administrator rights. Start Navisworks: the app is ready, there is nothing to set up, register or activate.</p>
+<p>To uninstall, close Navisworks and remove Spark Points Export in Windows Settings &gt; Apps &gt; Installed apps. Your settings and saved sets stay in the folder <code>%LocalAppData%\Spark\NavisworksPoints</code>, which you can delete. Exported files and IFC files stay too.</p>
+
+<h2 id="support">Support</h2>
+<p>Write to <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a> with the version of the app (1.0.0), your Navisworks year and what you did. Website: <a href="https://sparkbim.pages.dev">sparkbim.pages.dev</a></p>
+
+<h2>Version history</h2>
+<p><b>1.0.0</b>: first release.</p>
+<p class="muted">&copy; 2026 Stanislau Paulavitski. An independent product. Autodesk, Navisworks, AutoCAD and Civil 3D are registered trademarks of Autodesk, Inc. Excel is a trademark of Microsoft.</p>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Spark Points Export 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../#support">Support</a></p></div></footer>
+</body>
+</html>
