@@ -13,35 +13,46 @@
 <header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Points Export</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/">Help</a><a href="../privacy-policy.html" aria-current="page">Privacy</a><a href="../#support">Support</a></nav></div></header>
 <main class="page">
 <h1>Privacy policy</h1>
-<p class="muted">Spark Points Export for Navisworks Manage &middot; effective 29 December 2026</p>
-<p class="note">In short: the app works only on your computer. It collects nothing and sends nothing. Help and privacy policy open in your browser.</p>
+<p class="muted">Spark Points Export for Navisworks Manage &middot; effective 30 December 2026</p>
+<p class="note">In short: your model stays on your computer. To check your subscription the app sends your Autodesk user id and its own number in the store to Autodesk, and nothing else. The publisher receives nothing from the app.</p>
 
 <h2>Who is responsible</h2>
 <p>Stanislau Paulavitski, publisher of Spark Points Export. Contact: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a>, <a href="https://sparkbim.pages.dev">sparkbim.pages.dev</a>.</p>
 
 <h2>What the app does with data</h2>
 <ul>
-<li><b>Model data.</b> The app reads the places you pick and the geometry, names and properties of the elements you add or pick on, to show them and to export them. It does not send the model anywhere.</li>
-<li><b>Text files with points.</b> The app reads the file you open on the tab Place. To put the points into the model it writes an IFC file to the place you choose and adds it to the open model. That file holds the points, their names and the name of the text file, but not your name.</li>
+<li><b>Model data.</b> The app reads the places you pick and the geometry, names and properties of the elements you add or pick on and of the files you tick, to show them and to export them. It does not send the model anywhere.</li>
+<li><b>Text files with points.</b> The app reads the file you open on the tab Import. To put the points into the model it writes an IFC file to the place you choose and adds it to the open model. That file holds the points, their names and the name of the text file, but not your name.</li>
 <li><b>Exported files.</b> The app writes CSV, Excel, LandXML, DXF, DWG or IFC files to the folder you choose. The files can contain names of elements, layers and source files of your model and properties of its elements; an IFC file has all properties of the exported elements unless you turn that off in the IFC settings. You decide what happens to them. They stay when you uninstall the app.</li>
 <li><b>Settings.</b> The file <code>%LocalAppData%\Spark\NavisworksPoints\settings.txt</code> on your computer holds the choices you made in the app: export options, the country and the coordinate systems you chose, your saved reading settings, the names of the properties you chose as columns, your rules for IFC classes and properties with their values, and the names of the models for which you chose a coordinate system. To suggest coordinate systems the app reads the country set in Windows; it does not find out where you are.</li>
 <li><b>Saved sets.</b> When you save a set, a file in <code>%LocalAppData%\Spark\NavisworksPoints\Sets</code> holds its name, the name of the model, the coordinates you collected, and for each element what is needed to find it again and to see what changed: name, layer, source file, ID or handle, position, size, and the values of the properties you chose as columns.</li>
+<li><b>Subscription.</b> The file <code>license.dat</code> in the same folder holds the day of the first start, the results and times of the last checks, and a SHA-256 hash of the Autodesk user id they were for, not the id itself. It is encrypted for your Windows account. The day of the first start is also in the registry key <code>HKEY_CURRENT_USER\Software\Spark\NavisworksPoints</code>.</li>
 <li>You can delete these files at any time. They stay when you uninstall the app.</li>
+</ul>
+
+<h2>The subscription check</h2>
+<ul>
+<li><b>What is sent.</b> An encrypted request (HTTPS) to <code>apps.autodesk.com</code> with the Autodesk user id of the account that is signed in to Navisworks and the number of this app in the store, together with the name and version of the app. No model data, file names, names of persons, e-mail addresses or computer identifiers. As with every request, Autodesk can see your IP address and the time.</li>
+<li><b>When.</b> In the background when you open the panel or a model or sign in to Navisworks, also during the free trial: at most once a day while the subscription is confirmed, otherwise at least a minute apart. Also when you click <b>Check again</b>. If nobody is signed in, nothing is sent.</li>
+<li><b>What comes back.</b> Whether this user has a valid subscription for this app.</li>
+<li><b>Who receives it.</b> Only Autodesk, which issued the user id, under its own <a href="https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement">privacy statement</a>. The publisher does not get the request.</li>
+<li><b>Why.</b> To find out whether you may use all functions; this is needed to provide the subscription. It cannot be switched off, but nothing is sent while you are signed out of Navisworks.</li>
 </ul>
 
 <h2>What the app does not do</h2>
 <ul>
-<li>No network access of its own, telemetry, analytics, advertising or cookies.</li>
-<li>No account, no license check and no collection of names, addresses, identifiers or usage data.</li>
-<li>No components of third parties that receive data. The publisher receives nothing from the app, so there is nothing to sell, share, keep or delete.</li>
+<li>No network access other than the subscription check, no telemetry, analytics, advertising or cookies.</li>
+<li>No collection of names, addresses, computer identifiers or usage data.</li>
+<li>No components of third parties that receive data. The publisher receives nothing from the app and sells no data.</li>
 </ul>
 
 <h2>Help pages and support</h2>
-<p>The buttons for the help and for this policy open pages on GitHub Pages in your browser; without a network they open the copies installed with the app. The app adds nothing about you to these addresses. The pages have no cookies or analytics; as with every website, the host (GitHub, Inc.) may log your IP address and the time under its own privacy statement. The links in the window About (e-mail, website) open in your own mail program or browser. All this happens only when you click.</p>
+<p>The buttons for the help, for this policy and <b>Subscribe</b> open pages on GitHub Pages in your browser; without a network the help and this policy open as copies installed with the app. The app adds nothing about you to these addresses. The pages have no cookies or analytics; as with every website, the host (GitHub, Inc.) may log your IP address and the time under its own privacy statement. The links in the window About (e-mail, website) open in your own mail program or browser. All this happens only when you click.</p>
 <p>If you write to support, your e-mail and its attachments are used only to help you, are kept only as long as that needs, and are deleted earlier when you ask. You can ask which e-mails the publisher holds and have them corrected or deleted; you get an answer within 30 days. You may also complain to your data protection authority.</p>
 
 <h2>Autodesk App Store</h2>
-<p>Autodesk's own privacy statement governs the store, your Autodesk account and the download. This policy covers the app and the publisher.</p>
+<p>Autodesk's own privacy statement governs the store, your Autodesk account and the download. Payments go through the payment service of the store, such as PayPal, under its own privacy statement; the app never sees payment details.</p>
+<p>As the seller the publisher receives purchase data from Autodesk and the payment service, such as name, e-mail address, country and transaction, and can see in the store who downloaded the app. They are used only to provide the subscription and for invoices, taxes, refunds and support, and are kept as long as the law asks for accounting and tax records. You can ask what is held about you and have it corrected or, where the law allows, deleted.</p>
 
 <h2>Children</h2>
 <p>The app is a professional tool and is not directed at children.</p>

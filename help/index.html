@@ -15,18 +15,18 @@
 <h1>Spark Points Export</h1>
 <p class="muted">Help for Navisworks Manage 2022 to 2027 &middot; version 1.0.0 &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="third-party-notices.html">Third-party notices</a></p>
 <p>Take coordinates out of the model: pick points, faces and edges or add whole elements, and export them to CSV, Excel, LandXML, DXF, DWG or IFC. And bring coordinates in: place the points of a text file in the model as spheres or cubes.</p>
-<p><a href="#start">Quick start</a> &middot; <a href="#points">Points</a> &middot; <a href="#faces">Faces</a> &middot; <a href="#lines">Edges</a> &middot; <a href="#elements">Elements</a> &middot; <a href="#lists">Lists</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#sets">Sets</a> &middot; <a href="#export">Export</a> &middot; <a href="#ifc">IFC</a> &middot; <a href="#systems">Coordinate systems</a> &middot; <a href="#place">Place</a> &middot; <a href="#units">Units</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
+<p><a href="#start">Quick start</a> &middot; <a href="#points">Points</a> &middot; <a href="#faces">Faces</a> &middot; <a href="#lines">Edges</a> &middot; <a href="#elements">Elements</a> &middot; <a href="#files">Files</a> &middot; <a href="#lists">Lists</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#sets">Sets</a> &middot; <a href="#export">Export a file</a> &middot; <a href="#ifc">IFC</a> &middot; <a href="#systems">Coordinate systems</a> &middot; <a href="#place">Import</a> &middot; <a href="#units">Units</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#subscription">Free trial and subscription</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
 
 <h2 id="start">Quick start</h2>
 <ol>
 <li>Open a model in Navisworks Manage.</li>
 <li>On the ribbon tab <b>Spark Points</b>, panel <b>Points Export</b>, click <b>Export Points</b>. The panel <b>Spark Points Export</b> opens. You can dock it like the other panels of Navisworks, and it stays open while you work in the model.</li>
-<li>On the main tab <b>Extract</b>, collect what you need: <b>Points</b>, <b>Faces</b>, <b>Edges</b>, <b>Elements</b>.</li>
+<li>On the main tab <b>Export</b>, collect what you need: <b>Points</b>, <b>Faces</b>, <b>Edges</b>, <b>Elements</b>, or whole <b>Files</b>.</li>
 <li>Click <b>Export...</b>, choose the format and the options, and write the file.</li>
 </ol>
-<p>To put points of a text file into the model, use the main tab <b><a href="#place">Place</a></b>.</p>
+<p>To put points of a text file into the model, use the main tab <b><a href="#place">Import</a></b>.</p>
 <p><kbd>F1</kbd> in the panel or a window of the app, <kbd>F1</kbd> with the pointer on its ribbon buttons, or the ribbon button <b>Help</b> opens this help in your browser. Without a network the copy installed with the app opens.</p>
-<p class="note"><b>Extract</b> only reads the model. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Place</b> is the only part of the app that changes the open model: it adds one IFC file with your points, after you chose where that file is saved.</p>
+<p class="note"><b>Export</b> only reads the model. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Import</b> is the only part of the app that changes the open model: it adds one IFC file with your points, after you chose where that file is saved.</p>
 
 <h2 id="points">Points</h2>
 <p>Turn on <b>Pick points</b> and choose what a click gives. While you move over the model, the point, edge or face that a click would take is shown.</p>
@@ -64,6 +64,14 @@
 <p><b>Add from sets...</b> adds the elements of the selection sets and search sets of the open file. A search set is searched at that moment.</p>
 <p>The visible geometry of an element, with everything below it in the selection tree, is read when you export. Hidden parts are left out. Large elements take time; a progress bar lets you cancel.</p>
 
+<h2 id="files">Files</h2>
+<ol>
+<li>The list shows the source files of the open model, also those inside an NWD or NWF.</li>
+<li>Tick the files you need, or <b>All files</b>. The space bar ticks the selected rows.</li>
+</ol>
+<p>Everything visible in the ticked files is exported, object by object: each wall, door or pipe with its own name, layer, colour and properties, as a click in Navisworks selects it (<i>First Object</i>). Hide in Navisworks what you do not need. You can export files together with your points, faces, edges and elements; what is also in the list Elements is written once, with the name you gave it there.</p>
+<p>The files are read when you click <b>Export...</b>. A large file takes time; a progress bar lets you cancel. Files are not part of saved <a href="#sets">sets</a>.</p>
+
 <h2 id="lists">The lists</h2>
 <ul>
 <li><b>Edit</b>: click a name, a code or a coordinate and type.</li>
@@ -73,7 +81,7 @@
 <li><b>Remove</b>: the icon at the end of a row, or <kbd>Delete</kbd> for the selected rows. <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Delete</kbd> empty the list. The model is not touched.</li>
 <li><b>Show in</b>: the units of the lists.</li>
 </ul>
-<p>If you open another model or close the file, points, faces and edges stay, because they are plain coordinates. Elements are removed, because they belong to the model: add them again, or save them in a set first.</p>
+<p>If you open another model or close the file, points, faces and edges stay, because they are plain coordinates. Elements are removed, because they belong to the model: add them again, or save them in a set first. In the list Files a file keeps its tick when it is still in the model.</p>
 
 <h2 id="settings">Settings</h2>
 <p>The gear at the bottom of the panel. Every change counts at once.</p>
@@ -105,8 +113,8 @@
 </ul>
 <p>Sets are files on your computer, in <code>%LocalAppData%\Spark\NavisworksPoints\Sets</code>. They are not part of the model.</p>
 
-<h2 id="export">Export</h2>
-<p>Choose what goes into the file with the lists <b>What</b>, <b>Faces as</b> and <b>Elements as</b>: tick what you need. Faces can be surfaces, outlines and corner points; elements can be <b>solids</b> (DXF, DWG), surfaces, edges, corner points and centre points (the centre of the box around the element); in any combination. What is not ticked is not exported. An existing file is only replaced when the new one has been written completely.</p>
+<h2 id="export">Export a file</h2>
+<p>Choose what goes into the file with the lists <b>What</b>, <b>Faces as</b> and <b>Elements as</b>: tick what you need. Faces can be surfaces, outlines and corner points; elements, also those of the ticked files, can be <b>solids</b> (DXF, DWG), surfaces, edges, corner points and centre points (the centre of the box around the element); in any combination. What is not ticked is not exported. An existing file is only replaced when the new one has been written completely.</p>
 <div class="scroll"><table>
 <tr><th>Format</th><th>File</th><th>Points</th><th>Edges and outlines</th><th>Surfaces</th></tr>
 <tr><td>CSV</td><td>.csv</td><td>one row each</td><td>one row for each vertex</td><td>not in CSV</td></tr>
@@ -187,9 +195,9 @@
 </ul>
 <p>The systems come from the EPSG Geodetic Parameter Dataset, owned by IOGP. See the <a href="third-party-notices.html">notices</a>.</p>
 
-<h2 id="place">Place: points of a text file in the model</h2>
+<h2 id="place">Import: points of a text file in the model</h2>
 <ol>
-<li>On the main tab <b>Place</b>, click <b>Open file...</b> or drop a file on the tab. It is a text file with one point on each line: CSV, TXT, XYZ and similar. Save an Excel table as CSV first.</li>
+<li>On the main tab <b>Import</b>, click <b>Open file...</b> or drop a file on the tab. It is a text file with one point on each line: CSV, TXT, XYZ and similar. Save an Excel table as CSV first.</li>
 <li>The window <b>Reading settings</b> shows the first lines. The separator, the decimal sign and the columns are detected; correct them if needed. You can save the settings under a name for the next file of the same kind. Click <b>OK</b>.</li>
 <li>Check the points: they are shown over the model. <b>Show in the model</b> zooms to them. Lines that are not points are counted and the first one is explained.</li>
 <li>Choose <b>Sphere</b> or <b>Cube</b>, the size, and the units of the coordinates; if needed the <a href="#systems">coordinate systems</a>.</li>
@@ -218,6 +226,8 @@
 <li>If you copied the files by hand from a ZIP, Windows may have blocked them: right click the ZIP &gt; Properties &gt; Unblock, then unzip again.</li>
 <li>Right click on the ribbon and look at the list of tabs: the tab may be switched off.</li>
 </ul>
+<h3>Export or Place in model is grey</h3>
+<p>There is nothing to export yet, or the free trial or the subscription has ended: then the bar at the top of the panel says what to do. See <a href="#subscription">Free trial and subscription</a>.</p>
 <h3>Clicks do not add anything</h3>
 <p>Picking must be on. When you choose another tool of Navisworks (for example Select or Orbit), picking ends; turn it on again. Click on geometry, not on the background. For an edge, zoom in and click closer to it.</p>
 <h3>Add selected elements adds nothing</h3>
@@ -231,9 +241,9 @@
 <h3>Objects in Civil 3D are far away or too small</h3>
 <p>Check the export units against the drawing units of Civil 3D, the order northing / easting for text files, and the coordinate systems.</p>
 <h3>The text file is read wrongly</h3>
-<p>Open <b>Settings...</b> on the tab Place: choose the separator, the decimal sign, the lines to skip, and what each column is. <b>Swap X and Y</b> helps when the points are mirrored to a far place.</p>
+<p>Open <b>Settings...</b> on the tab Import: choose the separator, the decimal sign, the lines to skip, and what each column is. <b>Swap X and Y</b> helps when the points are mirrored to a far place.</p>
 <h3>Placed points are not where they belong</h3>
-<p>Check the units and the coordinate systems on the tab Place. If the app says that Navisworks did not put the points at their coordinates, look at <i>Options &gt; File Readers &gt; IFC</i> in Navisworks.</p>
+<p>Check the units and the coordinate systems on the tab Import. If the app says that Navisworks did not put the points at their coordinates, look at <i>Options &gt; File Readers &gt; IFC</i> in Navisworks.</p>
 
 <h2 id="limits">Limits</h2>
 <ul>
@@ -247,10 +257,28 @@
 <li>The app is in English.</li>
 </ul>
 
+<h2 id="subscription">Free trial and subscription</h2>
+<p><b>Free trial.</b> Everything works for 30 days after you first open the panel. You need no account and nothing to buy. The bar at the top of the panel shows the last day.</p>
+<p><b>Subscription.</b> To go on after that, subscribe in the Autodesk store, monthly or yearly. Both have the same functions. One subscription is for one user.</p>
+<ol>
+<li>Click <b>Subscribe</b> in the bar at the top of the panel and buy the subscription in the store.</li>
+<li>Sign in to Navisworks (top right) with the Autodesk account that has the subscription.</li>
+<li>Click <b>Check again</b>. The bar disappears; there is no key to type.</li>
+</ol>
+<p><b>Without a network</b> the app works for 14 days after the last confirmed check. While you are connected it checks by itself, at most once a day.</p>
+<p><b>When the trial or the subscription has ended</b>, <b>Export...</b> and <b>Place in model</b> are off. You can still pick, edit the lists, and save, compare and open sets. Your lists, saved sets and exported files stay as they are, and everything works again as soon as there is a subscription.</p>
+<div class="scroll"><table>
+<tr><th>The bar says</th><th>What to do</th></tr>
+<tr><td>Sign in to Navisworks</td><td>Sign in with the account that has the subscription, then click <b>Check again</b></td></tr>
+<tr><td>There is no active subscription</td><td>Look which account is signed in; in the store, look whether the subscription is active and belongs to this account</td></tr>
+<tr><td>The subscription could not be verified</td><td>Connect to the internet, allow <code>apps.autodesk.com</code> in the firewall, check date and time of the computer, then click <b>Check again</b></td></tr>
+</table></div>
+<p>Uninstalling the app does not cancel a subscription: cancel it where you bought it. What the check sends is in the <a href="privacy-policy.html">privacy policy</a>.</p>
+
 <h2 id="install">Install and uninstall</h2>
 <p>You need Navisworks Manage 2022 to 2027 on 64-bit Windows 10 or 11 with .NET Framework 4.8, which is part of Windows 11 and of Windows 10 since version 1903.</p>
-<p>Close Navisworks and run the installer from the Autodesk App Store. Windows may ask for administrator rights. Start Navisworks: the app is ready, there is nothing to set up, register or activate.</p>
-<p>To uninstall, close Navisworks and remove Spark Points Export in Windows Settings &gt; Apps &gt; Installed apps. Your settings and saved sets stay in the folder <code>%LocalAppData%\Spark\NavisworksPoints</code>, which you can delete. Exported files and IFC files stay too.</p>
+<p>Close Navisworks and run the installer from the Autodesk App Store. Windows may ask for administrator rights. Start Navisworks: the app is ready, there is nothing to set up. The free trial starts when you open the panel.</p>
+<p>To uninstall, close Navisworks and remove Spark Points Export in Windows Settings &gt; Apps &gt; Installed apps. Your settings and saved sets stay in the folder <code>%LocalAppData%\Spark\NavisworksPoints</code>, and the registry key <code>HKEY_CURRENT_USER\Software\Spark\NavisworksPoints</code> stays too; you can delete both. Exported files and IFC files stay. A subscription goes on until you cancel it in the store.</p>
 
 <h2 id="support">Support</h2>
 <p>Write to <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a> with the version of the app (1.0.0), your Navisworks year and what you did. Website: <a href="https://sparkbim.pages.dev">sparkbim.pages.dev</a></p>
