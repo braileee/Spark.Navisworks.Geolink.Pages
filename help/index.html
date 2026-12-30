@@ -129,7 +129,7 @@
 <div class="scroll"><table>
 <tr><th>Program</th><th>How it arrives</th></tr>
 <tr><td>Excel</td><td>A double click opens the file in columns when the separator and the decimal sign are those of your Windows. Otherwise use Data &gt; From Text/CSV.</td></tr>
-<tr><td>Civil 3D</td><td>Choose the columns <i>Name, coordinates, code (Civil 3D)</i>, the order Y, X, Z (northing, easting, elevation) and no headings, and import with <i>Insert &gt; Points from File</i> and a PNEZD point file format with the same separator.</td></tr>
+<tr><td>Civil 3D</td><td>Choose the columns <i>Name, coordinates, code (Civil 3D)</i>, the order Y, X, Z (northing, easting, elevation) and no headings, and import with <i>Insert &gt; Points from File</i> and a PNEZD point file format with the same separator. Civil 3D takes only whole numbers as point numbers there, not names such as P1: renumber the points without a prefix first, or export LandXML, which keeps the names. The app tells you when names are no whole numbers.</td></tr>
 <tr><td>Other programs</td><td>A plain text table.</td></tr>
 </table></div>
 
@@ -152,12 +152,13 @@
 <tr><th>In the app</th><th>In AutoCAD / Civil 3D</th></tr>
 <tr><td>Points</td><td>Point objects, shown as crosses (<code>PDMODE</code> 3). With <b>Point names as text</b> the name stands beside each point.</td></tr>
 <tr><td>Edges and outlines</td><td>Lines and 3D polylines</td></tr>
-<tr><td>Elements as solids</td><td>3D solids with flat faces. Parts that are not closed become 3D faces, and the app tells you.</td></tr>
+<tr><td>Elements as solids</td><td>3D solids with flat faces. Parts that are not closed become 3D faces, and elements of lines only have no solid; the app tells you.</td></tr>
 <tr><td>Surfaces of faces and elements</td><td>3D faces</td></tr>
 <tr><td>Layers</td><td>Spark-Points, Spark-Labels, Spark-Edges, Spark-Faces, Spark-Elements; or the layers of the source files for faces, edges and elements</td></tr>
-<tr><td>Colours</td><td>Written with the objects and layers</td></tr>
+<tr><td>Colours</td><td>Written with the objects and layers. AutoCAD 2000 has 255 colours: the nearest one is taken.</td></tr>
 </table></div>
 <p>The text height is chosen from the size of the data (0 = automatic); you can also type it. DWG and DXF keep the full precision.</p>
+<p>Navisworks itself does not know drawings in US survey feet and opens them in a wrong size. For a drawing that goes back into Navisworks choose another unit. IFC files are read correctly in every unit.</p>
 
 <h3 id="ifc">IFC</h3>
 <p>Choose the version: <b>IFC2x3</b>, <b>IFC4</b>, <b>IFC4x1</b>, <b>IFC4x2</b> or <b>IFC4x3</b>. IFC2x3 and IFC4 open in most programs. Every row of your lists becomes one object with its name, code, colour and properties. Points become spheres or cubes in the size you type. An element keeps the same GlobalId in every export, so other programs can compare two files.</p>
