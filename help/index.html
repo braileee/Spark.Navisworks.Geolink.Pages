@@ -277,7 +277,7 @@
 <li>Elements without an ID or a handle in the source file are found again only by their place in the selection tree, name and geometry.</li>
 <li>Curves are short straight pieces (tessellated geometry); source geometry has single precision.</li>
 <li>Coordinate systems: heights are not converted between height systems, and official grid files are not used.</li>
-<li>Very large elements and very many placed points take time. DXF and DWG of a whole building with millions of triangles need many gigabytes of memory: export single files or sets, or use IFC.</li>
+<li>Very large elements and very many placed points take time. The files are written element by element, so they need little memory, but a building with millions of triangles gives a DXF of several gigabytes. While it is written, the same room again is needed on the disk with the temporary folder of Windows. For such models use DWG or IFC, or export single files or sets.</li>
 <li>TIN surfaces leave out walls and undersides.</li>
 <li>Predefined IFC rules are a guess from categories, names and layers: check them before you hand over a file.</li>
 <li>The list of text files and the placed points are kept in NWF and NWD files only.</li>
