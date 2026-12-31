@@ -169,7 +169,7 @@
 <p>Navisworks itself does not know drawings in US survey feet and opens them in a wrong size. For a drawing that goes back into Navisworks choose another unit. IFC files are read correctly in every unit.</p>
 
 <h3 id="ifc">IFC</h3>
-<p>Choose the version: <b>IFC2x3</b>, <b>IFC4</b>, <b>IFC4x1</b>, <b>IFC4x2</b> or <b>IFC4x3</b>. IFC2x3 and IFC4 open in most programs. Every row of your lists becomes one object with its name, code, colour and properties. Points become spheres or cubes in the size you type. An element keeps the same GlobalId in every export, so other programs can compare two files.</p>
+<p>Choose the version: <b>IFC2x3</b>, <b>IFC4</b>, <b>IFC4x1</b>, <b>IFC4x2</b> or <b>IFC4x3</b>. IFC2x3 and IFC4 open in most programs. Every row of your lists becomes one object with its name, code, colour and properties. Points become spheres or cubes in the size you type. An element keeps the same GlobalId in every export, so other programs can compare two files. Where an element has faces and lines, both are in the file, but Navisworks and some other programs show only the faces.</p>
 <p><b>IFC settings...</b> decides what the objects are. The choices are remembered.</p>
 <h4>Predefined rules</h4>
 <p>You need no rules of your own to get useful classes: the predefined ones look at what the program that made the model writes. The window lists those that fit your rows, with the number of rows each one gets.</p>
@@ -277,7 +277,7 @@
 <li>Elements without an ID or a handle in the source file are found again only by their place in the selection tree, name and geometry.</li>
 <li>Curves are short straight pieces (tessellated geometry); source geometry has single precision.</li>
 <li>Coordinate systems: heights are not converted between height systems, and official grid files are not used.</li>
-<li>Very large elements and very many placed points take time.</li>
+<li>Very large elements and very many placed points take time. DXF and DWG of a whole building with millions of triangles need many gigabytes of memory: export single files or sets, or use IFC.</li>
 <li>TIN surfaces leave out walls and undersides.</li>
 <li>Predefined IFC rules are a guess from categories, names and layers: check them before you hand over a file.</li>
 <li>The list of text files and the placed points are kept in NWF and NWD files only.</li>
