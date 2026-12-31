@@ -15,34 +15,34 @@
 <h1>Spark Points Export</h1>
 <p class="muted">Help for Navisworks Manage 2022 to 2027 &middot; version 1.0.0 &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="third-party-notices.html">Third-party notices</a></p>
 <p>Take coordinates out of the model: pick points, faces and edges or add whole elements, and export them to CSV, Excel, LandXML, DXF, DWG or IFC. And bring coordinates in: place the points of a text file in the model as spheres or cubes.</p>
-<p><a href="#start">Quick start</a> &middot; <a href="#points">Points</a> &middot; <a href="#faces">Faces</a> &middot; <a href="#lines">Edges</a> &middot; <a href="#elements">Elements</a> &middot; <a href="#files">Files</a> &middot; <a href="#lists">Lists</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#sets">Sets</a> &middot; <a href="#export">Export a file</a> &middot; <a href="#ifc">IFC</a> &middot; <a href="#systems">Coordinate systems</a> &middot; <a href="#place">Import</a> &middot; <a href="#units">Units</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#subscription">Free trial and subscription</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
+<p><a href="#start">Quick start</a> &middot; <a href="#points">Points</a> &middot; <a href="#faces">Faces</a> &middot; <a href="#lines">Edges</a> &middot; <a href="#elements">Elements</a> &middot; <a href="#files">Files</a> &middot; <a href="#search-sets">Search sets</a> &middot; <a href="#lists">Lists</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#sets">Sets</a> &middot; <a href="#export">Export a file</a> &middot; <a href="#ifc">IFC</a> &middot; <a href="#systems">Coordinate systems</a> &middot; <a href="#place">Import</a> &middot; <a href="#units">Units</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#subscription">Free trial and subscription</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
 
 <h2 id="start">Quick start</h2>
 <ol>
 <li>Open a model in Navisworks Manage.</li>
-<li>On the ribbon tab <b>Spark Points</b>, panel <b>Points Export</b>, click <b>Export Points</b>. The panel <b>Spark Points Export</b> opens. You can dock it like the other panels of Navisworks, and it stays open while you work in the model.</li>
-<li>On the main tab <b>Export</b>, collect what you need: <b>Points</b>, <b>Faces</b>, <b>Edges</b>, <b>Elements</b>, or whole <b>Files</b>.</li>
+<li>On the ribbon tab <b>Spark Points</b>, panel <b>Points Export</b>, click <b>Export Points</b>. The panel <b>Spark Points Export</b> opens. It docks like the other windows of Navisworks: drag it by its title bar to a side, on another window to make tabs, or away to let it float. It stays open while you work in the model.</li>
+<li>On the main tab <b>Export</b>, collect what you need: <b>Points</b>, <b>Faces</b>, <b>Edges</b>, <b>Elements</b>, whole <b>Files</b> or <b>Search sets</b>.</li>
 <li>Click <b>Export...</b>, choose the format and the options, and write the file.</li>
 </ol>
 <p>To put points of a text file into the model, use the main tab <b><a href="#place">Import</a></b>.</p>
 <p><kbd>F1</kbd> in the panel or a window of the app, <kbd>F1</kbd> with the pointer on its ribbon buttons, or the ribbon button <b>Help</b> opens this help in your browser. Without a network the copy installed with the app opens.</p>
-<p class="note"><b>Export</b> only reads the model. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Import</b> is the only part of the app that changes the open model: it adds one IFC file with your points, after you chose where that file is saved.</p>
+<p class="note"><b>Export</b> only reads the model. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Import</b> is the only part of the app that changes the open model: it adds an IFC file with your points, after you chose where that file is saved, and keeps the list of your text files in the model.</p>
 
 <h2 id="points">Points</h2>
-<p>Turn on <b>Pick points</b> and choose what a click gives. While you move over the model, the point, edge or face that a click would take is shown.</p>
+<p>Turn on the switch: it says <b>Pick on</b> while clicks in the model add points, and <b>Pick off</b> otherwise. Choose what a click gives. While you move over the model, the point, edge or face that a click would take is shown.</p>
 <div class="scroll"><table>
 <tr><th>Choice</th><th>A click adds</th></tr>
 <tr><td>Click</td><td>One point where you click. It moves to a corner or an edge near the click; the <a href="#settings">settings</a> change that.</td></tr>
 <tr><td>Edge</td><td>The points of an edge of the model; with <b>Follow connected edges</b> also those of the edges that continue it.</td></tr>
 <tr><td>Face</td><td>The corners of a surface of the model.</td></tr>
 </table></div>
-<p>Points are named with the <b>Name prefix</b> and the <b>Next number</b>, which counts up. In the list you can change the name, the code (a free description, for example a survey code) and the coordinates: click the cell and type.</p>
+<p>Points are named with the <b>Name prefix</b> and the <b>Next number</b>, which counts up. A name stands only once in a list. In the list you can change the name and the coordinates: click the cell and type. Where a point is already, no second one is added; the same goes for faces and edges.</p>
 
 <h2 id="faces">Faces</h2>
-<p>Turn on <b>Pick faces</b> and click a surface. The list shows its area and its number of corners. With <b>Follow curved surfaces</b> a pipe or a terrain is one face up to its visible edges; without it you get only the flat piece you clicked.</p>
+<p>Turn on <b>Pick on</b> and click a surface. The list shows its area and its number of corners. With <b>Follow curved surfaces</b> a pipe or a terrain is one face up to its visible edges; without it you get only the flat piece you clicked.</p>
 
 <h2 id="lines">Edges</h2>
-<p>Turn on <b>Pick edges</b>. There are two ways.</p>
+<p>Turn on <b>Pick on</b>. There are two ways.</p>
 <h3>Pick an edge</h3>
 <p>Click an edge of the model. With <b>Follow connected edges</b> the line continues along the edges that follow it, up to a corner of more than 45 degrees or a place where several edges meet. A closed edge, such as the rim of a pipe, gives a closed line.</p>
 <h3>Draw a line</h3>
@@ -69,12 +69,17 @@
 <li>The list shows the source files of the open model, also those inside an NWD or NWF.</li>
 <li>Tick the files you need, or <b>All files</b>. The space bar ticks the selected rows.</li>
 </ol>
-<p>Everything visible in the ticked files is exported, object by object: each wall, door or pipe with its own name, layer, colour and properties, as a click in Navisworks selects it (<i>First Object</i>). Hide in Navisworks what you do not need. You can export files together with your points, faces, edges and elements; what is also in the list Elements is written once, with the name you gave it there.</p>
+<p>Everything visible in the ticked files is exported, object by object: each wall, door or pipe with its own name, layer, colour and properties. An object is the first thing below the files, layers and storeys of the selection tree; its parts belong to it. Hide in Navisworks what you do not need. You can export files together with your points, faces, edges and elements; what is also in the list Elements is written once, with the name you gave it there.</p>
 <p>The files are read when you click <b>Export...</b>. A large file takes time; a progress bar lets you cancel. Files are not part of saved <a href="#sets">sets</a>.</p>
+
+<h2 id="search-sets">Search sets</h2>
+<p>The list shows the search sets and selection sets of the open file, with their folders. Tick those you need, or <b>All sets</b>. Everything visible in them is exported object by object, as with files. A search set is searched when you click <b>Export...</b>, so it always gives what the model has then. An object that is in several ticked sets, in a ticked file or in the list Elements is exported once. Click a row to see its objects in the model.</p>
+<p>To put the elements of a set into the list Elements instead, where you can name and number them, use <b>Add from sets...</b> on the tab Elements.</p>
 
 <h2 id="lists">The lists</h2>
 <ul>
-<li><b>Edit</b>: click a name, a code or a coordinate and type.</li>
+<li><b>Edit</b>: click a name, a coordinate, a code or a property of your own and type.</li>
+<li><b>Edit several rows</b>: select them with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>, then click a cell of one of them and type. The value goes to all selected rows. Names are the exception, because each one stands only once: use <b>Renumber...</b>. What comes from the model cannot be edited.</li>
 <li><b>Columns</b> are as wide as their texts; drag the border of a heading to change that. Click a heading to sort.</li>
 <li><b>Show all</b> zooms to the whole list, or to the selected rows when there are several.</li>
 <li><b>Renumber...</b>: new names for the selected rows or all rows, with prefix, first number, step, digits and suffix. The numbers follow the order of the list.</li>
@@ -88,7 +93,9 @@
 <ul>
 <li><b>Snap to</b>: a corner, a corner or an edge, or <i>Off</i>, which keeps the place on the surface you hit.</li>
 <li><b>Zoom to selected rows</b>: a row you click is shown in the model. <b>Names in the model</b>: the names beside the points, faces, edges and elements (at most 500 names at once).</li>
-<li><b>Columns with properties</b>: choose a list, click <b>+</b> and choose any properties of the elements. Each becomes a column of that list. For points, faces and edges it is the property of the element they were picked on. The columns are in CSV (columns <i>All</i>) and Excel files too.</li>
+<li><b>Dock the panel in the window of Navisworks</b>: off, it is a window of its own over Navisworks, also for another screen.</li>
+<li><b>Columns</b>: choose a list; below stand its columns. The bin removes one, also those that are there from the start, such as Element, Layer or Source file. <b>+</b> adds any properties of the elements; for points, faces and edges it is the property of the element they were picked on. <b>Code</b>, a free text of yours such as a survey code, is off at first: add it here. The columns you see are also those in CSV (columns <i>All</i>) and Excel files.</li>
+<li><b>Properties of your own</b>: click <b>+</b>, then <b>New property...</b>, and give it a name and a type: whole number (int), decimal number (double), text of one line (string), text of several lines (text) or yes/no. You type its values in the lists. They go into the exported files and saved sets, and in IFC into the property sets; the model is not changed. <b>Delete property</b> removes one with its values.</li>
 <li><b>Recognise elements by</b>: what has to be the same so that an element of a saved set is found again after the model was updated. The normal choice is the ID (Revit, IFC) and the handle (AutoCAD, Civil 3D). You can also take the name, layer, position, size, or a property that is unique in your models, such as a mark. Everything ticked has to be the same; ID and handle count for the elements that have one.</li>
 </ul>
 
@@ -114,18 +121,18 @@
 <p>Sets are files on your computer, in <code>%LocalAppData%\Spark\NavisworksPoints\Sets</code>. They are not part of the model.</p>
 
 <h2 id="export">Export a file</h2>
-<p>Choose what goes into the file with the lists <b>What</b>, <b>Faces as</b> and <b>Elements as</b>: tick what you need. Faces can be surfaces, outlines and corner points; elements, also those of the ticked files, can be <b>solids</b> (DXF, DWG), surfaces, edges, corner points and centre points (the centre of the box around the element); in any combination. What is not ticked is not exported. An existing file is only replaced when the new one has been written completely.</p>
+<p>Choose what goes into the file with the lists <b>What</b>, <b>Points as</b>, <b>Faces as</b>, <b>Edges as</b> and <b>Elements as</b>: tick what you need. Faces can be surfaces, outlines, corner points and hatches (DXF, DWG); elements, also those of the ticked files and sets, can be <b>solids</b> (DXF, DWG), surfaces, edges, corner points and centre points (the centre of the box around the element); in any combination. What is not ticked is not exported. An existing file is only replaced when the new one has been written completely.</p>
 <div class="scroll"><table>
 <tr><th>Format</th><th>File</th><th>Points</th><th>Edges and outlines</th><th>Surfaces</th></tr>
 <tr><td>CSV</td><td>.csv</td><td>one row each</td><td>one row for each vertex</td><td>not in CSV</td></tr>
 <tr><td>Excel</td><td>.xlsx</td><td>rows in sheets</td><td>rows in sheets</td><td>not in Excel; the area of picked faces is listed</td></tr>
 <tr><td>LandXML 1.2</td><td>.xml</td><td>CgPoints</td><td>PlanFeatures</td><td>TIN surface for each face or element</td></tr>
-<tr><td>DXF, DWG</td><td>.dxf, .dwg</td><td>points, with their names as text</td><td>lines and 3D polylines</td><td>3D faces; elements also as solids</td></tr>
+<tr><td>DXF, DWG</td><td>.dxf, .dwg</td><td>AutoCAD points or spheres, with their names as text</td><td>polylines, 3D polylines or lines</td><td>3D faces; faces also as hatches, elements also as solids</td></tr>
 <tr><td>IFC</td><td>.ifc</td><td>small spheres or cubes</td><td>curves</td><td>surfaces; closed elements are solids</td></tr>
 </table></div>
 
 <h3 id="csv">CSV</h3>
-<p>Choose the separator (semicolon, comma, tab or your own), the decimal sign, the order <b>X, Y, Z</b> or <b>Y, X, Z</b>, 0 to 6 decimals, headings, and the columns: <b>All</b> (with type, vertex, code, element, layer, source file and your columns with properties), <b>Name, coordinates, code (Civil 3D)</b>, or <b>Coordinates only</b>. <b>First row</b> shows how the file will look.</p>
+<p>Choose the separator (semicolon, comma, tab or your own), the decimal sign, the order <b>X, Y, Z</b> or <b>Y, X, Z</b>, 0 to 6 decimals, headings, and the columns: <b>All</b> (with type, vertex, code, element, layer, source file and your columns with properties), <b>Name, coordinates, code (Civil 3D)</b>, or <b>Coordinates only</b>. <b>Preview</b> shows how the file will look: the first three points, edges, faces and elements.</p>
 <div class="scroll"><table>
 <tr><th>Program</th><th>How it arrives</th></tr>
 <tr><td>Excel</td><td>A double click opens the file in columns when the separator and the decimal sign are those of your Windows. Otherwise use Data &gt; From Text/CSV.</td></tr>
@@ -150,8 +157,9 @@
 <p>Choose the file version <b>AutoCAD 2018</b>, <b>2013</b> or <b>2000</b>. Older versions open in older programs.</p>
 <div class="scroll"><table>
 <tr><th>In the app</th><th>In AutoCAD / Civil 3D</th></tr>
-<tr><td>Points</td><td>Point objects, shown as crosses (<code>PDMODE</code> 3). With <b>Point names as text</b> the name stands beside each point.</td></tr>
-<tr><td>Edges and outlines</td><td>Lines and 3D polylines</td></tr>
+<tr><td>Points</td><td><b>AutoCAD points</b>, shown as crosses (<code>PDMODE</code> 3), or <b>Spheres</b>: 3D solids in the size you type. With <b>Point names as text</b> the name stands beside each point.</td></tr>
+<tr><td>Edges and outlines</td><td><b>3D polylines</b>; <b>Polylines</b>, which are flat, also in a sloping or upright plane; or <b>Lines</b>, one for each piece. An edge that is not flat stays a 3D polyline; the app tells you.</td></tr>
+<tr><td>Faces as hatches</td><td>Solid hatches in the plane of the face, with its holes. Off at first. A curved face cannot be a hatch; the app tells you.</td></tr>
 <tr><td>Elements as solids</td><td>3D solids with flat faces. Parts that are not closed become 3D faces, and elements of lines only have no solid; the app tells you.</td></tr>
 <tr><td>Surfaces of faces and elements</td><td>3D faces</td></tr>
 <tr><td>Layers</td><td>Spark-Points, Spark-Labels, Spark-Edges, Spark-Faces, Spark-Elements; or the layers of the source files for faces, edges and elements</td></tr>
@@ -163,13 +171,25 @@
 <h3 id="ifc">IFC</h3>
 <p>Choose the version: <b>IFC2x3</b>, <b>IFC4</b>, <b>IFC4x1</b>, <b>IFC4x2</b> or <b>IFC4x3</b>. IFC2x3 and IFC4 open in most programs. Every row of your lists becomes one object with its name, code, colour and properties. Points become spheres or cubes in the size you type. An element keeps the same GlobalId in every export, so other programs can compare two files.</p>
 <p><b>IFC settings...</b> decides what the objects are. The choices are remembered.</p>
-<h4>Classes</h4>
+<h4>Predefined rules</h4>
+<p>You need no rules of your own to get useful classes: the predefined ones look at what the program that made the model writes. The window lists those that fit your rows, with the number of rows each one gets.</p>
+<div class="scroll"><table>
+<tr><th>Choice</th><th>What is looked at</th></tr>
+<tr><td>Automatic (best guess)</td><td>Finds out for each element which program it comes from and takes those rules; then the words in its names and layer. The normal choice.</td></tr>
+<tr><td>Revit</td><td>The category, for example Walls, Roofs or Air Terminals, in the languages of Revit; for some also family and type. Rooms, areas and loads are no part of the building: they get the class under <b>Everything else</b>.</td></tr>
+<tr><td>Civil 3D</td><td>The kind of object: surfaces, pipes, structures, corridors, alignments, parcels, points. For blocks and solids the words and the usual codes of the layer, for example <i>V-FIRE-HYDR</i>.</td></tr>
+<tr><td>Tekla Structures</td><td>IFC class where the file has one; the name, profile and class of the part.</td></tr>
+<tr><td>MicroStation, OpenRoads</td><td>Words in the level, cell, feature definition and name.</td></tr>
+<tr><td>None, only my rules</td><td>Only your own rules count.</td></tr>
+</table></div>
+<p>Elements that already come from an IFC file keep their class. The rules are a guess, best for Revit and Civil 3D; levels and names in the other programs follow the standard of each office. Look through the list before you hand over the file, and put a rule of your own where a guess is wrong: <b>your rules always count first</b>. You can also change the class of a predefined rule in the list; the icon beside it brings the first class back.</p>
+<h4>Your own rules</h4>
 <p>A rule says: when a property has this value, the row becomes this IFC class. For example <i>Category (Element) is Walls</i> becomes <i>IfcWall</i> with the predefined type <i>SHEAR</i>.</p>
 <ul>
 <li>Rules can be for all rows, or only for elements, faces, edges or points. For a point, face or edge the property is that of the element it was picked on. Name, code, layer and source file of the row can be used too.</li>
 <li>Conditions: is, is not, contains, starts with, is more than, is less than, has any value. The value list shows what your rows have.</li>
-<li>The first rule that fits counts; move rules with the arrows. Beside each rule stands how many rows it gets.</li>
-<li><b>Everything else</b> gets the classes at the bottom.</li>
+<li>The first of your rules that fits counts, then the predefined rules; move your rules with the arrows. Beside each rule stands how many rows it gets.</li>
+<li><b>Everything else</b> gets the classes at the bottom. The icon beside a class you changed there brings back the normal one.</li>
 <li>A predefined type that the class does not have is written as the type of the object (ObjectType).</li>
 <li>When the version does not have a class, such as IfcKerb before IFC4x3, the next more general one is written, in the end IfcBuildingElementProxy. The window and the message after the export say so.</li>
 </ul>
@@ -182,12 +202,13 @@
 <p>If a coordinate system is chosen, its EPSG number is in the file. Closed elements are solids with flat faces. Lines that belong to an element with surfaces are in the file, but some programs do not show them.</p>
 
 <h2 id="systems">Coordinate systems</h2>
-<p>You need this only when the file has to be in another coordinate system than the model. Otherwise leave <b>File system</b> at <i>Same as the model</i>: coordinates are then exported or placed as they are, with only their units converted.</p>
+<p>You need this only when the file has to be in another coordinate system than the model. Otherwise leave the system of the file at <i>Same as the model</i>: coordinates are then exported or placed as they are, with only their units converted. The conversion works both ways, for export and for import.</p>
 <ol>
-<li><b>Model system</b>: choose the system the model is in. Navisworks does not know it. The app remembers it for this model.</li>
-<li><b>File system</b>: choose the system of the file you export, or of the text file you place.</li>
+<li><b>Export</b>: the <b>source</b> is the system of the model, the <b>target</b> that of the file you write.</li>
+<li><b>Import</b>: the <b>source</b> is the system of the text file, the <b>target</b> that of the model.</li>
+<li>Navisworks does not know the system of the model, so choose it once. The app remembers it for this model.</li>
 </ol>
-<p>Choose your <b>country</b>: the window lists all its systems, with those that <b>fit your data</b> on top as suggestions. The search box finds systems by name, EPSG number or area. It shows where your data would be on the earth.</p>
+<p>With <b>&lt;Suggested&gt;</b> at the top of the list of countries, the window shows the systems in which the smallest and largest coordinates of your data are at a sensible place. Or choose your <b>country</b>: the window lists all its systems, with those that <b>fit your data</b> on top. The search box finds systems by name, EPSG number or area. It shows where your data would be on the earth.</p>
 <p class="note">A suggestion is only a suggestion: numbers alone cannot tell the zone or the datum. Check the place, and ask the surveyor of the project when you are not sure.</p>
 <ul>
 <li><b>Heights only change their unit.</b> Height systems are not converted.</li>
@@ -196,18 +217,20 @@
 </ul>
 <p>The systems come from the EPSG Geodetic Parameter Dataset, owned by IOGP. See the <a href="third-party-notices.html">notices</a>.</p>
 
-<h2 id="place">Import: points of a text file in the model</h2>
+<h2 id="place">Import: points of text files in the model</h2>
 <ol>
-<li>On the main tab <b>Import</b>, click <b>Open file...</b> or drop a file on the tab. It is a text file with one point on each line: CSV, TXT, XYZ and similar. Save an Excel table as CSV first.</li>
-<li>The window <b>Reading settings</b> shows the first lines. The separator, the decimal sign and the columns are detected; correct them if needed. You can save the settings under a name for the next file of the same kind. Click <b>OK</b>.</li>
-<li>Check the points: they are shown over the model. <b>Show in the model</b> zooms to them. Lines that are not points are counted and the first one is explained.</li>
-<li>Choose <b>Sphere</b> or <b>Cube</b>, the size, and the units of the coordinates; if needed the <a href="#systems">coordinate systems</a>.</li>
+<li>On the main tab <b>Import</b>, click <b>Add...</b> or drop files on the tab. It is a text file with one point on each line: CSV, TXT, XYZ and similar. Save an Excel table as CSV first.</li>
+<li>The window <b>Reading settings</b> shows the first lines. The separator, the decimal sign, the columns and the units, when a heading names them, are detected; correct them if needed. Here you also choose <b>Sphere</b> or <b>Cube</b>, the size, the units and, if needed, the <a href="#systems">coordinate system</a> of the file. Click <b>OK</b>.</li>
+<li>Check the points: they are shown over the model, and a row you click is zoomed to, as on the tab Export. Lines that are not points are counted and the first one is explained. Rows you do not need: the bin, or <kbd>Delete</kbd> for the selected ones. The text file itself is not changed.</li>
 <li>Click <b>Place in model</b> and choose where the IFC file is saved.</li>
 </ol>
+<p><b>The list of files.</b> The box at the top holds all text files of this model; choose the one you want to see. <b>Rename...</b> gives it another name in the list. <b>Delete</b> takes it out of the list and, if you want, its placed points out of the model; the text file stays on the disk. <b>Settings...</b> opens the reading settings of the chosen file.</p>
+<p class="note"><b>NWC files can't save the list and the placed points.</b> Save the model as NWF or NWD in Navisworks to keep them. The model then holds the names and places of the text files, not their points: when a text file was moved or deleted, the app says so.</p>
+<p><b>Saved settings.</b> In the window <b>Reading settings</b>, <b>New...</b> keeps the choices under a name for other files of the same kind. The chosen settings are the ones that count; <b>Rename...</b> and <b>Delete</b> are for them.</p>
 <p>The app writes an IFC file with one object for each point and appends it to the open model, as Navisworks does with <i>Append</i>. Each object has the name, the coordinates, the unit and the source file of its point as properties. The points are part of the model for others only after you save it in Navisworks.</p>
 <ul>
 <li><b>Change the points</b>: place again and choose the same IFC file. The app asks, then replaces the points. Navisworks also reads other files of the model again if they changed.</li>
-<li><b>Take the points away</b>: delete the IFC file from the model in the Selection Tree of Navisworks. The file on the disk stays until you delete it.</li>
+<li><b>Take the points away</b>: <b>Delete</b> beside the list of files, or delete the IFC file in the Selection Tree of Navisworks. In Navisworks 2022, and in an NWD, only the second way works. The IFC file on the disk stays until you delete it.</li>
 <li>At most 100,000 points at once; the app asks above 10,000. Without a column for Z the points are at height 0.</li>
 </ul>
 
@@ -230,7 +253,9 @@
 <h3>Export or Place in model is grey</h3>
 <p>There is nothing to export yet, or the free trial or the subscription has ended: then the bar at the top of the panel says what to do. See <a href="#subscription">Free trial and subscription</a>.</p>
 <h3>Clicks do not add anything</h3>
-<p>Picking must be on. When you choose another tool of Navisworks (for example Select or Orbit), picking ends; turn it on again. Click on geometry, not on the background. For an edge, zoom in and click closer to it.</p>
+<p>The switch must say <b>Pick on</b>. When you choose another tool of Navisworks (for example Select or Orbit), picking ends; turn it on again. Click on geometry, not on the background. For an edge, zoom in and click closer to it.</p>
+<h3>The IFC class is not the right one</h3>
+<p>Open <b>IFC settings...</b>: the list <b>Predefined rules that fit</b> shows why an element has its class. Choose the program the model comes from, change the class there, or add a rule of your own. If everything has the same class, look at <b>Everything else</b> at the bottom.</p>
 <h3>Add selected elements adds nothing</h3>
 <p>Select something first, in the view or the Selection Tree.</p>
 <h3>The export reports that an element has no geometry</h3>
@@ -242,9 +267,9 @@
 <h3>Objects in Civil 3D are far away or too small</h3>
 <p>Check the export units against the drawing units of Civil 3D, the order northing / easting for text files, and the coordinate systems.</p>
 <h3>The text file is read wrongly</h3>
-<p>Open <b>Settings...</b> on the tab Import: choose the separator, the decimal sign, the lines to skip, and what each column is. <b>Swap X and Y</b> helps when the points are mirrored to a far place.</p>
+<p>Click <b>Settings...</b> on the tab Import: choose the separator, the decimal sign, the lines to skip, and what each column is. <b>Swap X and Y</b> helps when the points are mirrored to a far place.</p>
 <h3>Placed points are not where they belong</h3>
-<p>Check the units and the coordinate systems on the tab Import. If the app says that Navisworks did not put the points at their coordinates, look at <i>Options &gt; File Readers &gt; IFC</i> in Navisworks.</p>
+<p>Check the units (<b>Settings...</b>) and the coordinate systems on the tab Import. If the app says that Navisworks did not put the points at their coordinates, look at <i>Options &gt; File Readers &gt; IFC</i> in Navisworks.</p>
 
 <h2 id="limits">Limits</h2>
 <ul>
@@ -254,6 +279,8 @@
 <li>Coordinate systems: heights are not converted between height systems, and official grid files are not used.</li>
 <li>Very large elements and very many placed points take time.</li>
 <li>TIN surfaces leave out walls and undersides.</li>
+<li>Predefined IFC rules are a guess from categories, names and layers: check them before you hand over a file.</li>
+<li>The list of text files and the placed points are kept in NWF and NWD files only.</li>
 <li>Navisworks Freedom is not supported; Navisworks Simulate is not tested.</li>
 <li>The app is in English.</li>
 </ul>
