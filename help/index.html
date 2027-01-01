@@ -15,53 +15,56 @@
 <h1>GeoLink</h1>
 <p class="muted">Help for Navisworks Manage 2022 to 2027 &middot; version 1.0.0 &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="third-party-notices.html">Third-party notices</a></p>
 <p>Take coordinates out of the model: pick points, faces and edges or add whole elements, and export them to CSV, Excel, LandXML, DXF, DWG or IFC. And bring coordinates in: place the points of a text file in the model as spheres or cubes.</p>
-<p><a href="#start">Quick start</a> &middot; <a href="#points">Points</a> &middot; <a href="#faces">Faces</a> &middot; <a href="#lines">Edges</a> &middot; <a href="#elements">Elements</a> &middot; <a href="#files">Files</a> &middot; <a href="#search-sets">Search sets</a> &middot; <a href="#lists">Lists</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#sets">Sets</a> &middot; <a href="#export">Export a file</a> &middot; <a href="#ifc">IFC</a> &middot; <a href="#systems">Coordinate systems</a> &middot; <a href="#place">Import</a> &middot; <a href="#units">Units</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#subscription">Free trial and subscription</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
+<p><a href="#start">Quick start</a> &middot; <a href="#points">Points</a> &middot; <a href="#faces">Faces</a> &middot; <a href="#lines">Edges</a> &middot; <a href="#elements">Elements</a> &middot; <a href="#files">Files</a> &middot; <a href="#lists">Lists</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#sets">Collections</a> &middot; <a href="#export">Export a file</a> &middot; <a href="#report">Report</a> &middot; <a href="#ifc">IFC</a> &middot; <a href="#systems">Coordinate systems</a> &middot; <a href="#place">Import</a> &middot; <a href="#units">Units</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#subscription">Free trial and subscription</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
 
 <h2 id="start">Quick start</h2>
 <ol>
 <li>Open a model in Navisworks Manage.</li>
 <li>On the ribbon tab <b>Spark Geometry</b>, panel <b>Geometry</b>, click <b>GeoLink</b>. The panel <b>GeoLink</b> opens. It docks like the other windows of Navisworks: drag it by its title bar to a side, on another window to make tabs, or away to let it float. It stays open while you work in the model.</li>
-<li>On the main tab <b>Export</b>, collect what you need: <b>Points</b>, <b>Faces</b>, <b>Edges</b>, <b>Elements</b>, whole <b>Files</b> or <b>Search sets</b>.</li>
-<li>Click <b>Export...</b>, choose the format and the options, and write the file.</li>
+<li>On the main tab <b>Export</b>, collect what you need: <b>Points</b>, <b>Faces</b>, <b>Edges</b> and <b>Elements</b>, or whole <b>Files</b>. Click <b>Pick</b>, then click in the model. <kbd>Esc</kbd> or <kbd>Enter</kbd> ends picking.</li>
+<li>Click <b>Export...</b>, choose the format and the options, and write the file. A <a href="#report">report</a> shows what is in it.</li>
 </ol>
 <p>To put points of a text file into the model, use the main tab <b><a href="#place">Import</a></b>.</p>
 <p><kbd>F1</kbd> in the panel or a window of the app, <kbd>F1</kbd> with the pointer on its ribbon buttons, or the ribbon button <b>Help</b> opens this help in your browser. Without a network the copy installed with the app opens.</p>
-<p class="note"><b>Export</b> only reads the model. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Import</b> is the only part of the app that changes the open model: it adds an IFC file with your points, after you chose where that file is saved, and keeps the list of your text files in the model.</p>
+<p class="note"><b>Export</b> leaves your model as it is. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Import</b> adds an IFC file with your points to the open model, after you chose where that file is saved. When you save the model in Navisworks, your <a href="#kept">lists</a> are saved in its file too.</p>
 
 <h2 id="points">Points</h2>
-<p>Turn on the switch: it says <b>Pick on</b> while clicks in the model add points, and <b>Pick off</b> otherwise. Choose what a click gives. While you move over the model, the point, edge or face that a click would take is shown.</p>
+<p>Click <b>Pick</b>, then click in the model. Every click adds points until you press <kbd>Esc</kbd> or <kbd>Enter</kbd> or click the button again. While you move over the model, the point, edge or face that a click would take is shown. Choose what a click gives:</p>
 <div class="scroll"><table>
 <tr><th>Choice</th><th>A click adds</th></tr>
 <tr><td>Click</td><td>One point where you click. It moves to a corner or an edge near the click; the <a href="#settings">settings</a> change that.</td></tr>
 <tr><td>Edge</td><td>The points of an edge of the model; with <b>Follow connected edges</b> also those of the edges that continue it.</td></tr>
 <tr><td>Face</td><td>The corners of a surface of the model.</td></tr>
 </table></div>
-<p>Points are named with the <b>Name prefix</b> and the <b>Next number</b>, which counts up. A name stands only once in a list. In the list you can change the name and the coordinates: click the cell and type. Where a point is already, no second one is added; the same goes for faces and edges.</p>
+<p>In the list you can change the name and the coordinates: click the cell and type. Where a point is already, no second one is added; the same goes for faces and edges.</p>
+<h3 id="names">Names</h3>
+<p>Points, faces and edges get a prefix and a number that counts up: P1, P2, F1, E1. The <a href="#settings">settings</a> have both. Every point, face and edge has its own name in its list. If you type a name that is taken, the app tells you and uses the next free one, for example P2.</p>
+<p><b>Hide names</b> takes the names of a list out of the model view. <b>Hide points</b>, <b>Hide faces</b> and <b>Hide edges</b> do the same with the points, faces and edges themselves. The rows stay in the list and are exported.</p>
 
 <h2 id="faces">Faces</h2>
-<p>Turn on <b>Pick on</b> and click a surface. The list shows its area and its number of corners. With <b>Follow curved surfaces</b> a pipe or a terrain is one face up to its visible edges; without it you get only the flat piece you clicked.</p>
+<p>Click <b>Pick</b> and click a surface. The list shows its area and its number of corners. With <b>Follow curved surfaces</b> a pipe or a terrain is one face up to its visible edges; without it you get only the flat piece you clicked.</p>
 
 <h2 id="lines">Edges</h2>
-<p>Turn on <b>Pick on</b>. There are two ways.</p>
-<h3>Pick an edge</h3>
+<p>Click <b>Pick</b>. There are two ways.</p>
+<h3>Edge</h3>
 <p>Click an edge of the model. With <b>Follow connected edges</b> the line continues along the edges that follow it, up to a corner of more than 45 degrees or a place where several edges meet. A closed edge, such as the rim of a pipe, gives a closed line.</p>
 <h3>Draw a line</h3>
 <p>Click the points of the line one after the other. It snaps to corners and edges as for points.</p>
 <div class="scroll"><table>
 <tr><th>Key</th><th>Button</th><th>What it does</th></tr>
-<tr><td><kbd>Enter</kbd> or right mouse button</td><td>Finish line</td><td>Ends the line</td></tr>
+<tr><td>Right mouse button</td><td>Finish line</td><td>Ends the line. The next click starts another one.</td></tr>
 <tr><td></td><td>Close</td><td>Ends the line and joins it to its first point</td></tr>
 <tr><td><kbd>Backspace</kbd></td><td>Undo point</td><td>Removes the last point</td></tr>
-<tr><td><kbd>Esc</kbd></td><td></td><td>Discards the line you are drawing</td></tr>
+<tr><td><kbd>Enter</kbd></td><td></td><td>Ends the line, and picking</td></tr>
+<tr><td><kbd>Esc</kbd></td><td></td><td>Discards the line you are drawing, and ends picking</td></tr>
 </table></div>
 <p>Curves arrive as short straight pieces: Navisworks holds tessellated geometry, not true arcs.</p>
 
 <h2 id="elements">Elements</h2>
-<ol>
-<li>Select elements in the model view or in the <b>Selection Tree</b> of Navisworks.</li>
-<li>Click <b>Add selected elements</b>. A group or a file counts as one element.</li>
-</ol>
-<p><b>Add from sets...</b> adds the elements of the selection sets and search sets of the open file. A search set is searched at that moment.</p>
+<p>Click <b>Pick</b>, then click elements in the model or in the <b>Selection Tree</b> of Navisworks. The element under the pointer is shown. A group or a file that you choose in the tree counts as one element. If several elements are selected already when you click <b>Pick</b>, the app asks whether to add them.</p>
+<p id="search-sets"><b>Add from sets...</b> adds everything visible in the search sets and selection sets of the open file, object by object: each wall, door or pipe is a row. An object is the first thing below the files, layers and storeys of the selection tree; its parts belong to it. A search set is searched at that moment. What is in the list already is not added again.</p>
+<p>Select one or several rows: these elements are zoomed to, selected in Navisworks and drawn on top of everything, so you see them behind others too.</p>
+<p>An element has the name it has in Navisworks. In the <a href="#settings">settings</a> you can choose a property instead, for example a mark.</p>
 <p>The visible geometry of an element, with everything below it in the selection tree, is read when you export. Hidden parts are left out. Large elements take time; a progress bar lets you cancel.</p>
 
 <h2 id="files">Files</h2>
@@ -69,12 +72,8 @@
 <li>The list shows the source files of the open model, also those inside an NWD or NWF.</li>
 <li>Tick the files you need, or <b>All files</b>. The space bar ticks the selected rows.</li>
 </ol>
-<p>Everything visible in the ticked files is exported, object by object: each wall, door or pipe with its own name, layer, colour and properties. An object is the first thing below the files, layers and storeys of the selection tree; its parts belong to it. Hide in Navisworks what you do not need. You can export files together with your points, faces, edges and elements; what is also in the list Elements is written once, with the name you gave it there.</p>
-<p>The files are read when you click <b>Export...</b>. A large file takes time; a progress bar lets you cancel. Files are not part of saved <a href="#sets">sets</a>.</p>
-
-<h2 id="search-sets">Search sets</h2>
-<p>The list shows the search sets and selection sets of the open file, with their folders. Tick those you need, or <b>All sets</b>. Everything visible in them is exported object by object, as with files. A search set is searched when you click <b>Export...</b>, so it always gives what the model has then. An object that is in several ticked sets, in a ticked file or in the list Elements is exported once. Click a row to see its objects in the model.</p>
-<p>To put the elements of a set into the list Elements instead, where you can name and number them, use <b>Add from sets...</b> on the tab Elements.</p>
+<p>Everything visible in the ticked files is exported, object by object, with its own name, layer, colour and properties. Hide in Navisworks what you do not need. You can export files together with your points, faces, edges and elements; what is also in the list Elements is written once, with the name you gave it there.</p>
+<p>The files are read when you click <b>Export...</b>. A large file takes time; a progress bar lets you cancel. Files are not part of <a href="#sets">collections</a>.</p>
 
 <h2 id="lists">The lists</h2>
 <ul>
@@ -82,54 +81,70 @@
 <li><b>Edit several rows</b>: select them with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>, then click a cell of one of them and type. The value goes to all selected rows. Names are the exception, because each one stands only once: use <b>Renumber Name</b>. What comes from the model cannot be edited.</li>
 <li><b>Columns</b> are as wide as their texts; drag the border of a heading to change that. Click a heading to sort.</li>
 <li><b>Zoom</b>: a row you click is shown in the model, and so are several selected rows together; <kbd>Ctrl</kbd>+<kbd>A</kbd> shows the whole list. The settings turn this off.</li>
+<li><b>Esc</b>, in the panel or in the model view, ends picking and unselects the rows.</li>
 <li><b>Renumber Name</b>: right-click a name or the heading <i>Name</i>. It gives new names to the selected rows or all rows, with prefix, first number, step, digits and suffix. The numbers follow the order of the list.</li>
 <li><b>Remove</b>: the icon at the end of a row, or <kbd>Delete</kbd> for the selected rows. <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Delete</kbd> empty the list. The model is not touched.</li>
-<li><b>Show in</b>: the units of the lists.</li>
+<li><b>Save...</b> below the list saves all lists as a <a href="#sets">collection</a>.</li>
 </ul>
-<p>If you open another model or close the file, points, faces and edges stay, because they are plain coordinates. Elements are removed, because they belong to the model: add them again, or save them in a set first. In the list Files a file keeps its tick when it is still in the model.</p>
+<h3 id="kept">Every model has its own lists</h3>
+<p>The lists, the ticked files and the next numbers belong to the open NWF, NWD or NWC file. When you open another model you see the lists of that one, and when you come back yours are there again. You do not have to save them: the app keeps them on your computer while you work.</p>
+<ul>
+<li>When you save the model in Navisworks as NWF or NWD, the lists are saved in the file too and go along with it. If others should not get them, empty the lists before you save.</li>
+<li>A new model that was never saved has no name yet. Its lists are kept as soon as you save it.</li>
+<li>Elements that are not in the model at the moment, for example because one of its files is missing, come back with it.</li>
+<li>To use rows in another model, save them as a <a href="#sets">collection</a>.</li>
+</ul>
 
 <h2 id="settings">Settings</h2>
 <p>The gear at the bottom of the panel. Every change counts at once.</p>
 <ul>
+<li><b>Names</b>: the prefix and the next number for points, faces and edges, and the property that is the name of an element. <i>Name in Navisworks</i> is the normal one. Names you typed stay.</li>
 <li><b>Snap to</b>: a corner, a corner or an edge, or <i>Off</i>, which keeps the place on the surface you hit.</li>
-<li><b>Zoom to selected rows</b>: a row you click is shown in the model. <b>Names in the model</b>: the names beside the points, faces, edges and elements (at most 500 names at once).</li>
+<li><b>Show in</b>: the units of the lists and of the export.</li>
+<li><b>Zoom to selected rows</b>: a row you click is shown in the model.</li>
+<li><b>Hide all names</b>: no names beside the points, faces, edges and elements. At most 500 names are shown at once.</li>
 <li><b>Dock the panel in the window of Navisworks</b>: off, it is a window of its own over Navisworks, also for another screen.</li>
 <li><b>Columns</b>: choose a list; below stand its columns. The bin removes one, also those that are there from the start, such as Element, Layer or Source file. <b>Add property</b> below them adds any properties of the elements; for points, faces and edges it is the property of the element they were picked on. <b>Code</b>, a free text of yours such as a survey code, is off at first: add it here. The columns you see are also those in CSV (columns <i>All</i>) and Excel files.</li>
-<li><b>Properties of your own</b>: click <b>Add property</b>, then <b>New property...</b>, and give it a name and a type: whole number (int), decimal number (double), text of one line (string), text of several lines (text) or yes/no. You type its values in the lists. They go into the exported files and saved sets, and in IFC into the property sets; the model is not changed. <b>Delete property</b> removes one with its values.</li>
-<li><b>Recognise elements by</b>: what has to be the same so that an element of a saved set is found again after the model was updated. The normal choice is the ID (Revit, IFC) and the handle (AutoCAD, Civil 3D). You can also take the name, layer, position, size, or a property that is unique in your models, such as a mark. Everything ticked has to be the same; ID and handle count for the elements that have one.</li>
+<li><b>Properties of your own</b>: click <b>Add property</b>, then <b>New property...</b>, and give it a name and a type: whole number (int), decimal number (double), text of one line (string), text of several lines (text) or yes/no. You type its values in the lists. They go into the exported files and collections, and in IFC into the property sets; the elements of the model are not changed. <b>Delete property</b> removes one with its values.</li>
 </ul>
+<h3 id="settings-files">Settings as a file, for another computer or your team</h3>
+<p><b>Export settings...</b> writes your settings to a JSON file, and <b>Import settings...</b> reads them. Both are in the window <b>Settings</b>, for everything, and in the window <b>Export</b>, for what belongs to the export: CSV and Excel, LandXML, DXF and DWG, and IFC with your rule sets and classes. Tick the parts you want.</p>
+<p>What is ticked replaces your settings. Rule sets, classes, properties of your own and saved reading settings that are only on your computer stay; those with the same name are replaced. Nothing of your models is in such a file.</p>
 
-<h2 id="sets">Sets</h2>
-<p><b>Sets...</b> keeps what is in the lists for another day. Choose the set at the top; its content is shown below.</p>
+<h2 id="sets">Collections</h2>
+<p>A collection keeps what is in the lists under a name, for another day or for another model. <b>Save...</b> below a list saves all lists as a collection. <b>Collections...</b> opens the window with all of them: choose one at the top; its rows are shown below, with all columns of your lists.</p>
 <div class="scroll"><table>
 <tr><th>Button</th><th>What it does</th></tr>
-<tr><td>Plus</td><td>Saves what is in the lists as a new set: type a name and press <kbd>Enter</kbd></td></tr>
-<tr><td>Disk</td><td>Saves what is in the lists in the chosen set, in place of its old content</td></tr>
-<tr><td>Pencil, bin</td><td>Rename and delete the set</td></tr>
-<tr><td>Open</td><td>Replaces the lists with the set</td></tr>
+<tr><td>Plus</td><td>A new collection: the window shows what is in the lists now. Type a name and press <kbd>Enter</kbd> to save it.</td></tr>
+<tr><td>Disk</td><td>Saves what is in the lists in the chosen collection, in place of its old content</td></tr>
+<tr><td>Pencil, bin</td><td>Rename and delete the collection</td></tr>
+<tr><td>Open</td><td>Replaces the lists with the collection</td></tr>
 <tr><td>Add to lists</td><td>Puts the content after the rows of the lists. What is there already is not added again.</td></tr>
-<tr><td>Export...</td><td>Writes the set to a file and leaves the lists as they are</td></tr>
+<tr><td>Export...</td><td>Writes the collection to a file and leaves the lists as they are</td></tr>
 </table></div>
-<h3 id="changes">What changed since the set was saved</h3>
-<p>The column <b>In the model</b> compares every row with the open model: <i>Unchanged</i>, <i>Not in the model</i>, or what is different, for example <i>Moved by 2 m</i>, another size, layer, name or property. <b>Only changes</b> hides the rest. A line below the set also tells when the lists have something that is not saved in it.</p>
+<h3 id="changes">What changed since the collection was saved</h3>
+<p>The column <b>In the model</b> compares every row with the open model: <i>Unchanged</i>, <i>Not in the model</i>, or what is different, for example <i>Moved by 2 m</i>, another size, layer, name or property. <b>Only changes</b> hides the rest. A line below the name also tells when the lists have something that is not saved in the collection.</p>
 <ul>
-<li>When an NWC or NWD file is written again, for example from Revit or AutoCAD, and the NWF is opened or refreshed, elements are found by what you ticked under <a href="#settings">Recognise elements by</a>, also when they are at another place in the selection tree.</li>
-<li><b>Deleted elements</b> are reported and not opened. They stay in the saved set until you save it again.</li>
+<li>When an NWC or NWD file is written again, for example from Revit or AutoCAD, and the NWF is opened or refreshed, elements are found by their ID (Revit, IFC) or handle (AutoCAD, Civil 3D), also when they are at another place in the selection tree. Elements without one are found by their name, file and place.</li>
+<li><b>Deleted elements</b> are reported and not opened. They stay in the collection until you save it again.</li>
 <li><b>Changed elements</b> are opened as they are now: their geometry and properties always come from the model.</li>
 <li><b>Points, faces and edges</b> keep the coordinates they were picked at. When their element moved or changed, the row says so: pick them again if they should follow.</li>
 </ul>
-<p>Sets are files on your computer, in <code>%LocalAppData%\Spark\NavisworksPoints\Sets</code>. They are not part of the model.</p>
+<p>Collections are files on your computer, in <code>%LocalAppData%\Spark\NavisworksPoints\Sets</code>. They are not part of the model.</p>
 
 <h2 id="export">Export a file</h2>
-<p>Choose what goes into the file with the lists <b>What</b>, <b>Points as</b>, <b>Faces as</b>, <b>Edges as</b> and <b>Elements as</b>: tick what you need. Faces can be surfaces, outlines, corner points and hatches (DXF, DWG); elements, also those of the ticked files and sets, can be <b>solids</b> (DXF, DWG), surfaces, edges, corner points and centre points (the centre of the box around the element); in any combination. What is not ticked is not exported. An existing file is only replaced when the new one has been written completely.</p>
+<p>Click <b>Export...</b>. Choose the format and, for DXF, DWG and IFC, its version below it. Then choose what goes into the file with the lists <b>What</b>, <b>Points as</b>, <b>Faces as</b>, <b>Edges as</b> and <b>Elements as</b>: tick what you need. Faces can be surfaces, outlines, corner points and hatches (DXF, DWG); elements, also those of the ticked files, can be <b>solids</b> (DXF, DWG), surfaces, edges, corner points and centre points (the centre of the box around the element); in any combination. What is not ticked is not exported. An existing file is only replaced when the new one has been written completely.</p>
 <div class="scroll"><table>
 <tr><th>Format</th><th>File</th><th>Points</th><th>Edges and outlines</th><th>Surfaces</th></tr>
 <tr><td>CSV</td><td>.csv</td><td>one row each</td><td>one row for each vertex</td><td>not in CSV</td></tr>
 <tr><td>Excel</td><td>.xlsx</td><td>rows in sheets</td><td>rows in sheets</td><td>not in Excel; the area of picked faces is listed</td></tr>
 <tr><td>LandXML 1.2</td><td>.xml</td><td>CgPoints</td><td>PlanFeatures</td><td>TIN surface for each face or element</td></tr>
-<tr><td>DXF, DWG</td><td>.dxf, .dwg</td><td>AutoCAD points or spheres, with their names as text</td><td>polylines, 3D polylines or lines</td><td>3D faces; faces also as hatches, elements also as solids</td></tr>
+<tr><td>DXF, DWG</td><td>.dxf, .dwg</td><td>AutoCAD points or spheres</td><td>polylines, 3D polylines or lines</td><td>3D faces; faces also as hatches, elements also as solids</td></tr>
 <tr><td>IFC</td><td>.ifc</td><td>small spheres or cubes</td><td>curves</td><td>surfaces; closed elements are solids</td></tr>
 </table></div>
+
+<h3 id="report">The report</h3>
+<p>After an export the window <b>Export report</b> shows every row with what it became in the file, for example <i>Solid</i> or <i>IfcSlab FLOOR: solid</i>, and why something is missing or different from what you asked for. <b>With remarks</b> and <b>Not exported</b> show only those rows. Select rows to see them in the model. <b>Show file</b> opens the folder, and <b>Save report...</b> saves the report as a text file for Excel.</p>
 
 <h3 id="csv">CSV</h3>
 <p>Choose the separator (semicolon, comma, tab or your own), the decimal sign, the order <b>X, Y, Z</b> or <b>Y, X, Z</b>, 0 to 6 decimals, headings, and the columns: <b>All</b> (with type, vertex, code, element, layer, source file and your columns with properties), <b>Name, coordinates, code (Civil 3D)</b>, or <b>Coordinates only</b>. <b>Preview</b> shows how the file will look: the first three points, edges, faces and elements.</p>
@@ -157,42 +172,54 @@
 <p>Choose the file version <b>AutoCAD 2018</b>, <b>2013</b> or <b>2000</b>. Older versions open in older programs.</p>
 <div class="scroll"><table>
 <tr><th>In the app</th><th>In AutoCAD / Civil 3D</th></tr>
-<tr><td>Points</td><td><b>AutoCAD points</b>, shown as crosses (<code>PDMODE</code> 3), or <b>Spheres</b>: 3D solids in the size you type. With <b>Point names as text</b> the name stands beside each point.</td></tr>
-<tr><td>Edges and outlines</td><td><b>3D polylines</b>; <b>Polylines</b>, which are flat, also in a sloping or upright plane; or <b>Lines</b>, one for each piece. An edge that is not flat stays a 3D polyline; the app tells you.</td></tr>
-<tr><td>Faces as hatches</td><td>Solid hatches in the plane of the face, with its holes. Off at first. A curved face cannot be a hatch; the app tells you.</td></tr>
-<tr><td>Elements as solids</td><td>3D solids with flat faces. Parts that are not closed become 3D faces, and elements of lines only have no solid; the app tells you.</td></tr>
+<tr><td>Points</td><td><b>AutoCAD points</b>, shown as crosses (<code>PDMODE</code> 3), or <b>Spheres</b>: 3D solids in the size you type</td></tr>
+<tr><td>Edges and outlines</td><td><b>3D polylines</b>; <b>Polylines</b>, which are flat, also in a sloping or upright plane; or <b>Lines</b>, one for each piece. An edge that is not flat stays a 3D polyline; the report tells you.</td></tr>
+<tr><td>Faces as hatches</td><td>Solid hatches in the plane of the face, with its holes. Off at first. A curved face cannot be a hatch; the report tells you.</td></tr>
+<tr><td>Elements as solids</td><td>3D solids with flat faces. Parts that are not closed become 3D faces, and elements of lines only have no solid; the report tells you.</td></tr>
 <tr><td>Surfaces of faces and elements</td><td>3D faces</td></tr>
-<tr><td>Layers</td><td>Spark-Points, Spark-Labels, Spark-Edges, Spark-Faces, Spark-Elements; or the layers of the source files for faces, edges and elements</td></tr>
+<tr><td>Names</td><td>With <b>Export names as text</b> the names of all points, faces, edges and elements are multiline text (MTEXT). Type its height, or leave 0: then it follows from the size of the data.</td></tr>
+<tr><td>Layers</td><td><b>By type</b>: Spark-Points, Spark-Edges, Spark-Faces and Spark-Elements. <b>As in the model</b>: faces, edges and elements are on the layers of the column <i>Layer</i>, those of the source files. Points stay on Spark-Points, and names are always on Spark-Labels.</td></tr>
 <tr><td>Colours</td><td>Written with the objects and layers. AutoCAD 2000 has 255 colours: the nearest one is taken.</td></tr>
 </table></div>
-<p>The text height is chosen from the size of the data (0 = automatic); you can also type it. DWG and DXF keep the full precision.</p>
+<p>DWG and DXF keep the full precision.</p>
 <p>Navisworks itself does not know drawings in US survey feet and opens them in a wrong size. For a drawing that goes back into Navisworks choose another unit. IFC files are read correctly in every unit.</p>
 
 <h3 id="ifc">IFC</h3>
 <p>Choose the version: <b>IFC2x3</b>, <b>IFC4</b>, <b>IFC4x1</b>, <b>IFC4x2</b> or <b>IFC4x3</b>. IFC2x3 and IFC4 open in most programs. Every row of your lists becomes one object with its name, code, colour and properties. Points become spheres or cubes in the size you type. An element keeps the same GlobalId in every export, so other programs can compare two files. Where an element has faces and lines, both are in the file, but Navisworks and some other programs show only the faces.</p>
-<p><b>IFC settings...</b> decides what the objects are. The choices are remembered.</p>
-<h4>Predefined rules</h4>
-<p>You need no rules of your own to get useful classes: the predefined ones look at what the program that made the model writes. The window lists those that fit your rows, with the number of rows each one gets.</p>
+<h4 id="rule-sets">Rule sets</h4>
+<p>The <b>Rule set</b> decides what the objects are. It holds the IFC version, the rules that give every row its class, and the properties that are written. Choose one in the list; <b>Edit...</b> opens it. The predefined ones look at what the program that made the model writes:</p>
 <div class="scroll"><table>
-<tr><th>Choice</th><th>What is looked at</th></tr>
+<tr><th>Rule set</th><th>What is looked at</th></tr>
 <tr><td>Automatic (best guess)</td><td>Finds out for each element which program it comes from and takes those rules; then the words in its names and layer. The normal choice.</td></tr>
 <tr><td>Revit</td><td>The category, for example Walls, Roofs or Air Terminals, in the languages of Revit; for some also family and type. Rooms, areas and loads are no part of the building: they get the class under <b>Everything else</b>.</td></tr>
-<tr><td>Civil 3D</td><td>The kind of object: surfaces, pipes, structures, corridors, alignments, parcels, points. For blocks and solids the words and the usual codes of the layer, for example <i>V-FIRE-HYDR</i>.</td></tr>
-<tr><td>Tekla Structures</td><td>IFC class where the file has one; the name, profile and class of the part.</td></tr>
-<tr><td>MicroStation, OpenRoads</td><td>Words in the level, cell, feature definition and name.</td></tr>
-<tr><td>None, only my rules</td><td>Only your own rules count.</td></tr>
+<tr><td>Civil 3D</td><td>The kind of object: surfaces, pipes, structures, corridors, alignments, parcels, points. For blocks and solids the words and the usual codes of the layer, for example <i>V-FIRE-HYDR</i>. Starts with IFC4x3, which has classes for roads.</td></tr>
+<tr><td>Tekla Structures</td><td>IFC class where the file has one; the name, profile and class of the part</td></tr>
+<tr><td>MicroStation, OpenRoads</td><td>Words in the level, cell, feature definition and name. OpenRoads starts with IFC4x3.</td></tr>
 </table></div>
-<p>Elements that already come from an IFC file keep their class. The rules are a guess, best for Revit and Civil 3D; levels and names in the other programs follow the standard of each office. Look through the list before you hand over the file, and put a rule of your own where a guess is wrong: <b>your rules always count first</b>. You can also change the class of a predefined rule in the list; the icon beside it brings the first class back.</p>
-<h4>Your own rules</h4>
+<p>You can change every rule set, also the predefined ones, and make your own:</p>
+<div class="scroll"><table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td>Plus</td><td>A new rule set, without rules</td></tr>
+<tr><td>Two sheets</td><td>A copy of the chosen rule set. This is the easiest start: copy the one that fits best and change it.</td></tr>
+<tr><td>Pencil, bin</td><td>Rename and delete a rule set of your own</td></tr>
+<tr><td>Arrow down, arrow up</td><td>Import rule sets from a JSON file, and export the chosen one with the classes of your own in it</td></tr>
+<tr><td>Round arrow</td><td>Puts a predefined rule set that you changed back as it was. It is there only when there is something to put back.</td></tr>
+</table></div>
+<p>Rule sets are saved on your computer, for all models. Elements that already come from an IFC file keep their class: the first rule of the predefined sets does that. The predefined rules are a guess, best for Revit and Civil 3D; levels and names in the other programs follow the standard of each office. Look through the rules before you hand over the file, and change them where a guess is wrong.</p>
+<h4 id="rules">Rules</h4>
 <p>A rule says: when a property has this value, the row becomes this IFC class. For example <i>Category (Element) is Walls</i> becomes <i>IfcWall</i> with the predefined type <i>SHEAR</i>.</p>
 <ul>
-<li>Rules can be for all rows, or only for elements, faces, edges or points. For a point, face or edge the property is that of the element it was picked on. Name, code, layer and source file of the row can be used too.</li>
-<li>Conditions: is, is not, contains, starts with, is more than, is less than, has any value. The value list shows what your rows have.</li>
-<li>The first of your rules that fits counts, then the predefined rules; move your rules with the arrows. Beside each rule stands how many rows it gets.</li>
-<li><b>Everything else</b> gets the classes at the bottom. The icon beside a class you changed there brings back the normal one.</li>
+<li>For a point, face or edge the property is that of the element it was picked on. Name, code, layer and source file of the row can be used too.</li>
+<li>Conditions: is, is not, contains, starts with, has a word of, is more than, is less than, has any value. <i>Has a word of</i> looks for whole words, also in names such as <i>BridgeDeck_01</i>; separate several words with a semicolon. The value list shows what your rows have.</li>
+<li><b>And words in the name</b> can stay empty. With words, one of them has to be in the name, family, type or layer of the element too.</li>
+<li>The first rule that fits counts. <b>Add rule...</b> puts the new one first; the arrows move a rule. Beside each rule stands how many rows it gets.</li>
+<li>A predefined set has hundreds of rules. With <b>Only rules that fit</b> you see those that your rows use. The search box looks in all of them.</li>
+<li><b>Everything else</b> gets the classes at the bottom.</li>
 <li>A predefined type that the class does not have is written as the type of the object (ObjectType).</li>
-<li>When the version does not have a class, such as IfcKerb before IFC4x3, the next more general one is written, in the end IfcBuildingElementProxy. The window and the message after the export say so.</li>
+<li>When the version does not have a class, such as IfcKerb before IFC4x3, the next more general one is written, in the end IfcBuildingElementProxy. The window and the report say so.</li>
 </ul>
+<h4 id="own-classes">Classes of your own</h4>
+<p>Click the class of a rule, then <b>New class...</b>. Type a name, for example <i>Noise barrier</i>, and choose the IFC class it is based on. IFC files can only have the classes of the standard: in the file the object is the class it is based on, with your name as its type (USERDEFINED). You can use your classes in all rule sets. <b>Delete class</b> removes one; the class it is based on stands there then.</p>
 <h4>Properties</h4>
 <ul>
 <li><b>All properties of the elements</b> writes them as they are, with a property set for each category of Navisworks. Turn it off for small files, or when the file goes to others who should get only what you choose.</li>
@@ -253,11 +280,11 @@
 <h3>Export or Place in model is grey</h3>
 <p>There is nothing to export yet, or the free trial or the subscription has ended: then the bar at the top of the panel says what to do. See <a href="#subscription">Free trial and subscription</a>.</p>
 <h3>Clicks do not add anything</h3>
-<p>The switch must say <b>Pick on</b>. When you choose another tool of Navisworks (for example Select or Orbit), picking ends; turn it on again. Click on geometry, not on the background. For an edge, zoom in and click closer to it.</p>
+<p>Click <b>Pick</b>: the button is filled while clicks count. When you choose another tool of Navisworks (for example Select or Orbit), picking ends; click <b>Pick</b> again. Click on geometry, not on the background. For an edge, zoom in and click closer to it. If rows come to the list but nothing shows in the model, look at <b>Hide points</b>, <b>Hide faces</b> and <b>Hide edges</b>.</p>
 <h3>The IFC class is not the right one</h3>
-<p>Open <b>IFC settings...</b>: the list <b>Predefined rules that fit</b> shows why an element has its class. Choose the program the model comes from, change the class there, or add a rule of your own. If everything has the same class, look at <b>Everything else</b> at the bottom.</p>
-<h3>Add selected elements adds nothing</h3>
-<p>Select something first, in the view or the Selection Tree.</p>
+<p>Click <b>Edit...</b> beside the rule set: the rules that fit show why an element has its class. Choose the rule set of the program the model comes from, change the rule, or add one. If everything has the same class, look at <b>Everything else</b> at the bottom.</p>
+<h3>The lists are empty</h3>
+<p>Every model has <a href="#kept">its own lists</a>. Open the model they belong to, or a collection. After a file was moved or renamed in Windows, the lists that are saved in it count: those of the last time it was saved in Navisworks.</p>
 <h3>The export reports that an element has no geometry</h3>
 <p>Hidden parts are not exported, and not every object has faces or edges. Unhide it, or choose centre points.</p>
 <h3>A LandXML surface has holes or no walls</h3>
@@ -274,13 +301,13 @@
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Hidden parts are not exported.</li>
-<li>Elements without an ID or a handle in the source file are found again only by their place in the selection tree, name and geometry.</li>
+<li>Elements without an ID or a handle in the source file are found again only by their name, file and place in the selection tree.</li>
 <li>Curves are short straight pieces (tessellated geometry); source geometry has single precision.</li>
 <li>Coordinate systems: heights are not converted between height systems, and official grid files are not used.</li>
-<li>Very large elements and very many placed points take time. The files are written element by element, so they need little memory, but a building with millions of triangles gives a DXF of several gigabytes. While it is written, the same room again is needed on the disk with the temporary folder of Windows. For such models use DWG or IFC, or export single files or sets.</li>
+<li>Very large elements and very many placed points take time. The files are written element by element, so they need little memory, but a building with millions of triangles gives a DXF of several gigabytes. While it is written, the same room again is needed on the disk with the temporary folder of Windows. For such models use DWG or IFC, or export single files.</li>
 <li>TIN surfaces leave out walls and undersides.</li>
 <li>Predefined IFC rules are a guess from categories, names and layers: check them before you hand over a file.</li>
-<li>The list of text files and the placed points are kept in NWF and NWD files only.</li>
+<li>An NWC file cannot keep anything of the app: the list of text files and the placed points are kept in NWF and NWD files only, and the lists of an NWC on your computer only.</li>
 <li>Navisworks Freedom is not supported; Navisworks Simulate is not tested.</li>
 <li>The app is in English.</li>
 </ul>
@@ -294,7 +321,7 @@
 <li>Click <b>Check again</b>. The bar disappears; there is no key to type.</li>
 </ol>
 <p><b>Without a network</b> the app works for 14 days after the last confirmed check. While you are connected it checks by itself, at most once a day.</p>
-<p><b>When the trial or the subscription has ended</b>, <b>Export...</b> and <b>Place in model</b> are off. You can still pick, edit the lists, and save, compare and open sets. Your lists, saved sets and exported files stay as they are, and everything works again as soon as there is a subscription.</p>
+<p><b>When the trial or the subscription has ended</b>, <b>Export...</b> and <b>Place in model</b> are off. You can still pick, edit the lists, and save, compare and open collections. Your lists, collections and exported files stay as they are, and everything works again as soon as there is a subscription.</p>
 <div class="scroll"><table>
 <tr><th>The bar says</th><th>What to do</th></tr>
 <tr><td>Sign in to Navisworks</td><td>Sign in with the account that has the subscription, then click <b>Check again</b></td></tr>
@@ -306,10 +333,10 @@
 <h2 id="install">Install and uninstall</h2>
 <p>You need Navisworks Manage 2022 to 2027 on 64-bit Windows 10 or 11 with .NET Framework 4.8, which is part of Windows 11 and of Windows 10 since version 1903.</p>
 <p>Close Navisworks and run the installer from the Autodesk App Store. Windows may ask for administrator rights. Start Navisworks: the app is ready, there is nothing to set up. The free trial starts when you open the panel.</p>
-<p>To uninstall, close Navisworks and remove GeoLink in Windows Settings &gt; Apps &gt; Installed apps. Your settings and saved sets stay in the folder <code>%LocalAppData%\Spark\NavisworksPoints</code>, and the registry key <code>HKEY_CURRENT_USER\Software\Spark\NavisworksPoints</code> stays too; you can delete both. Exported files and IFC files stay. A subscription goes on until you cancel it in the store.</p>
+<p>To uninstall, close Navisworks and remove GeoLink in Windows Settings &gt; Apps &gt; Installed apps. Your settings, lists and collections stay in the folder <code>%LocalAppData%\Spark\NavisworksPoints</code>, and the registry key <code>HKEY_CURRENT_USER\Software\Spark\NavisworksPoints</code> stays too; you can delete both. Exported files and IFC files stay. A subscription goes on until you cancel it in the store.</p>
 
 <h2 id="support">Support</h2>
-<p>Write to <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a> with the version of the app (1.0.0), your Navisworks year and what you did. Website: <a href="https://sparkbim.pages.dev">sparkbim.pages.dev</a></p>
+<p>Write to <a href="mailto:sparkbimdev@gmail.com">sparkbimdev@gmail.com</a> with the version of the app (1.0.0), your Navisworks year and what you did. Website: <a href="https://sparkbim.pages.dev">sparkbim.pages.dev</a></p>
 
 <h2>Version history</h2>
 <p><b>1.0.0</b>: first release.</p>
