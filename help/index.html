@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Help for Spark Points Export: export points, lines and elements from Navisworks Manage.">
-<title>Help - Spark Points Export</title>
+<meta name="description" content="Help for GeoLink: export geometry from Navisworks Manage and import points.">
+<title>Help - GeoLink</title>
 <link rel="icon" href="../assets/icon-120.png" type="image/png">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Points Export</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../#support">Support</a></nav></div></header>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>GeoLink</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../#support">Support</a></nav></div></header>
 <main class="page">
-<h1>Spark Points Export</h1>
+<h1>GeoLink</h1>
 <p class="muted">Help for Navisworks Manage 2022 to 2027 &middot; version 1.0.0 &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="third-party-notices.html">Third-party notices</a></p>
 <p>Take coordinates out of the model: pick points, faces and edges or add whole elements, and export them to CSV, Excel, LandXML, DXF, DWG or IFC. And bring coordinates in: place the points of a text file in the model as spheres or cubes.</p>
 <p><a href="#start">Quick start</a> &middot; <a href="#points">Points</a> &middot; <a href="#faces">Faces</a> &middot; <a href="#lines">Edges</a> &middot; <a href="#elements">Elements</a> &middot; <a href="#files">Files</a> &middot; <a href="#search-sets">Search sets</a> &middot; <a href="#lists">Lists</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#sets">Sets</a> &middot; <a href="#export">Export a file</a> &middot; <a href="#ifc">IFC</a> &middot; <a href="#systems">Coordinate systems</a> &middot; <a href="#place">Import</a> &middot; <a href="#units">Units</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#subscription">Free trial and subscription</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
@@ -20,7 +20,7 @@
 <h2 id="start">Quick start</h2>
 <ol>
 <li>Open a model in Navisworks Manage.</li>
-<li>On the ribbon tab <b>Spark Points</b>, panel <b>Points Export</b>, click <b>Export Points</b>. The panel <b>Spark Points Export</b> opens. It docks like the other windows of Navisworks: drag it by its title bar to a side, on another window to make tabs, or away to let it float. It stays open while you work in the model.</li>
+<li>On the ribbon tab <b>Spark Geometry</b>, panel <b>Geometry</b>, click <b>GeoLink</b>. The panel <b>GeoLink</b> opens. It docks like the other windows of Navisworks: drag it by its title bar to a side, on another window to make tabs, or away to let it float. It stays open while you work in the model.</li>
 <li>On the main tab <b>Export</b>, collect what you need: <b>Points</b>, <b>Faces</b>, <b>Edges</b>, <b>Elements</b>, whole <b>Files</b> or <b>Search sets</b>.</li>
 <li>Click <b>Export...</b>, choose the format and the options, and write the file.</li>
 </ol>
@@ -196,7 +196,7 @@
 <h4>Properties</h4>
 <ul>
 <li><b>All properties of the elements</b> writes them as they are, with a property set for each category of Navisworks. Turn it off for small files, or when the file goes to others who should get only what you choose.</li>
-<li><b>Property set "Spark Points Export"</b>: name, code, element, layer, source file, and the coordinates of points.</li>
+<li><b>Property set "GeoLink"</b>: name, code, element, layer, source file, and the coordinates of points.</li>
 <li><b>Add properties...</b>: give a property another property set, name and type, for example <i>Fire rating (Identity Data)</i> as <i>FireRating</i> in <i>Pset_WallCommon</i>. Lengths, areas and volumes are converted from the units of the source file. Leave the property set empty to fill Name, Description, ObjectType or Tag of the object.</li>
 </ul>
 <p>If a coordinate system is chosen, its EPSG number is in the file. Closed elements are solids with flat faces. Lines that belong to an element with surfaces are in the file, but some programs do not show them.</p>
@@ -242,7 +242,7 @@
 </ul>
 
 <h2 id="trouble">Troubleshooting</h2>
-<h3 id="no-tab">The tab Spark Points does not appear</h3>
+<h3 id="no-tab">The tab Spark Geometry does not appear</h3>
 <ul>
 <li>The app supports Navisworks <b>Manage</b> 2022 to 2027. Freedom is not supported and Simulate is not tested.</li>
 <li>Close all Navisworks windows and start Navisworks again after the installation.</li>
@@ -306,7 +306,7 @@
 <h2 id="install">Install and uninstall</h2>
 <p>You need Navisworks Manage 2022 to 2027 on 64-bit Windows 10 or 11 with .NET Framework 4.8, which is part of Windows 11 and of Windows 10 since version 1903.</p>
 <p>Close Navisworks and run the installer from the Autodesk App Store. Windows may ask for administrator rights. Start Navisworks: the app is ready, there is nothing to set up. The free trial starts when you open the panel.</p>
-<p>To uninstall, close Navisworks and remove Spark Points Export in Windows Settings &gt; Apps &gt; Installed apps. Your settings and saved sets stay in the folder <code>%LocalAppData%\Spark\NavisworksPoints</code>, and the registry key <code>HKEY_CURRENT_USER\Software\Spark\NavisworksPoints</code> stays too; you can delete both. Exported files and IFC files stay. A subscription goes on until you cancel it in the store.</p>
+<p>To uninstall, close Navisworks and remove GeoLink in Windows Settings &gt; Apps &gt; Installed apps. Your settings and saved sets stay in the folder <code>%LocalAppData%\Spark\NavisworksPoints</code>, and the registry key <code>HKEY_CURRENT_USER\Software\Spark\NavisworksPoints</code> stays too; you can delete both. Exported files and IFC files stay. A subscription goes on until you cancel it in the store.</p>
 
 <h2 id="support">Support</h2>
 <p>Write to <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a> with the version of the app (1.0.0), your Navisworks year and what you did. Website: <a href="https://sparkbim.pages.dev">sparkbim.pages.dev</a></p>
@@ -315,6 +315,6 @@
 <p><b>1.0.0</b>: first release.</p>
 <p class="muted">&copy; 2026 Stanislau Paulavitski. An independent product. Autodesk, Navisworks, AutoCAD and Civil 3D are registered trademarks of Autodesk, Inc. Excel is a trademark of Microsoft.</p>
 </main>
-<footer class="site-footer"><div class="wrap"><p>Spark Points Export 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../#support">Support</a></p></div></footer>
+<footer class="site-footer"><div class="wrap"><p>GeoLink 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../#support">Support</a></p></div></footer>
 </body>
 </html>
