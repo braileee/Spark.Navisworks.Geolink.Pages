@@ -26,7 +26,7 @@
 </ol>
 <p>To put points of a text file into the model, use the main tab <b><a href="#place">Import</a></b>.</p>
 <p><kbd>F1</kbd> in the panel or a window of the app, <kbd>F1</kbd> with the pointer on its ribbon buttons, or the ribbon button <b>Help</b> opens this help in your browser. Without a network the copy installed with the app opens.</p>
-<p class="note"><b>Export</b> leaves your model as it is. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Import</b> adds an IFC file with your points to the open model, after you chose where that file is saved. When you save the model in Navisworks, your <a href="#kept">lists</a> are saved in its file too.</p>
+<p class="note"><b>Export</b> leaves your model as it is. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Import</b> adds an IFC file with your points to the open model, after you chose where that file is saved. When you save the model in Navisworks, your <a href="#kept">lists</a> and <a href="#file-settings">settings</a> are saved in its file too.</p>
 
 <h2 id="points">Points</h2>
 <p>Click <b>Pick</b>, then click in the model. Every click adds points until you press <kbd>Esc</kbd> or <kbd>Enter</kbd> or click the button again. While you move over the model, the point, edge or face that a click would take is shown. Choose what a click gives:</p>
@@ -96,20 +96,29 @@
 </ul>
 
 <h2 id="settings">Settings</h2>
-<p>The gear at the bottom of the panel. Every change counts at once.</p>
+<p>The gear at the bottom of the panel. Every change counts at once, for the open file.</p>
 <ul>
 <li><b>Names</b>: the prefix and the next number for points, faces and edges, and the property that is the name of an element. <i>Name in Navisworks</i> is the normal one. Names you typed stay.</li>
 <li><b>Snap to</b>: a corner, a corner or an edge, or <i>Off</i>, which keeps the place on the surface you hit.</li>
+<li><b>System</b>: the coordinate system the model is in. Choose it once here; Export and Import take it over. When the size of the model fits a system, the app suggests it. See <a href="#systems">Coordinate systems</a>.</li>
 <li><b>Show in</b>: the units of the lists and of the export.</li>
 <li><b>Zoom to selected rows</b>: a row you click is shown in the model.</li>
 <li><b>Hide all names</b>: no names beside the points, faces, edges and elements. At most 500 names are shown at once.</li>
 <li><b>Dock the panel in the window of Navisworks</b>: off, it is a window of its own over Navisworks, also for another screen.</li>
 <li><b>Columns</b>: choose a list; below stand its columns. The bin removes one, also those that are there from the start, such as Element, Layer or Source file. <b>Add property</b> below them adds any properties of the elements; for points, faces and edges it is the property of the element they were picked on. <b>Code</b>, a free text of yours such as a survey code, is off at first: add it here. The columns you see are also those in CSV (columns <i>All</i>) and Excel files.</li>
 <li><b>Properties of your own</b>: click <b>Add property</b>, then <b>New property...</b>, and give it a name and a type: whole number (int), decimal number (double), text of one line (string), text of several lines (text) or yes/no. You type its values in the lists. They go into the exported files and collections, and in IFC into the property sets; the elements of the model are not changed. <b>Delete property</b> removes one with its values.</li>
+<li><b>Colours</b>: of points, faces, edges and names in the model, of imported points, of the selected rows, of what is under the pointer, and of a line you draw. <b>More...</b> at the end of each list takes any other colour. <b>Default colours</b> puts all of them back. Points, faces and edges have their colour in DXF, DWG and IFC files too; elements keep the colour they have in the model.</li>
 </ul>
-<h3 id="settings-files">Settings as a file, for another computer or your team</h3>
-<p><b>Export settings...</b> writes your settings to a JSON file, and <b>Import settings...</b> reads them. Both are in the window <b>Settings</b>, for everything, and in the window <b>Export</b>, for what belongs to the export: CSV and Excel, LandXML, DXF and DWG, and IFC with your rule sets and classes. Tick the parts you want.</p>
-<p>What is ticked replaces your settings. Rule sets, classes, properties of your own and saved reading settings that are only on your computer stay; those with the same name are replaced. Nothing of your models is in such a file.</p>
+<h3 id="file-settings">Every file has its own settings</h3>
+<p>The settings belong to the open NWF, NWD or NWC file, as its <a href="#kept">lists</a> do. When you open the file again they are there again, also the coordinate systems you chose for the model, for the last export and for the last import, and the IFC version. You do not have to choose them a second time.</p>
+<ul>
+<li>A new file starts with the settings you used last, but without a coordinate system, because it can lie anywhere.</li>
+<li>The app keeps them on your computer while you work. When you save a model that has lists or a coordinate system as NWF or NWD, they are saved in the file too and go along with it.</li>
+<li>These are the same for all files: the theme, the place of the panel, your country, your IFC export settings and classes, the properties of your own, and the saved reading settings.</li>
+</ul>
+<h3 id="settings-files">Settings as JSON, for another computer or your team</h3>
+<p><b>Export settings...</b> writes the settings of the open file to a JSON file, and <b>Import settings...</b> takes them from there. Both are in the window <b>Settings</b>, for everything, and in the window <b>Export</b>, for what belongs to the export: CSV and Excel, LandXML, DXF and DWG, IFC with your IFC export settings and classes, the colours, and the coordinate system of the model. Tick the parts you want.</p>
+<p>What is ticked replaces the settings of the open file. IFC export settings, classes, properties of your own and saved reading settings that are only on your computer stay; those with the same name are replaced. Nothing of your models is in such a file.</p>
 
 <h2 id="sets">Collections</h2>
 <p>A collection keeps what is in the lists under a name, for another day or for another model. <b>Save...</b> below a list saves all lists as a collection. <b>Collections...</b> opens the window with all of them: choose one at the top; its rows are shown below, with all columns of your lists.</p>
@@ -133,7 +142,7 @@
 <p>Collections are files on your computer, in <code>%LocalAppData%\Spark\NavisworksPoints\Sets</code>. They are not part of the model.</p>
 
 <h2 id="export">Export a file</h2>
-<p>Click <b>Export...</b>. Choose the format and, for DXF, DWG and IFC, its version below it. Then choose what goes into the file with the lists <b>What</b>, <b>Points as</b>, <b>Faces as</b>, <b>Edges as</b> and <b>Elements as</b>: tick what you need. Faces can be surfaces, outlines, corner points and hatches (DXF, DWG); elements, also those of the ticked files, can be <b>solids</b> (DXF, DWG), surfaces, edges, corner points and centre points (the centre of the box around the element); in any combination. What is not ticked is not exported. An existing file is only replaced when the new one has been written completely.</p>
+<p>Click <b>Export...</b>. Choose the format and, for DXF, DWG and IFC, its version below it. Then choose what goes into the file with the lists <b>What</b>, <b>Points as</b>, <b>Faces as</b>, <b>Edges as</b> and <b>Elements as</b>: tick what you need. Faces can be surfaces, outlines, corner points and hatches (DXF, DWG); elements, also those of the ticked files, can be <b>solids</b> (DXF, DWG), surfaces, edges, corner points and centre points (the centre of the box around the element); in any combination. What is not ticked is not exported. An existing file is only replaced when the new one has been written completely, and a file that another program has open is left alone.</p>
 <div class="scroll"><table>
 <tr><th>Format</th><th>File</th><th>Points</th><th>Edges and outlines</th><th>Surfaces</th></tr>
 <tr><td>CSV</td><td>.csv</td><td>one row each</td><td>one row for each vertex</td><td>not in CSV</td></tr>
@@ -147,7 +156,7 @@
 <p>After an export the window <b>Export report</b> shows every row with what it became in the file, for example <i>Solid</i> or <i>IfcSlab FLOOR: solid</i>, and why something is missing or different from what you asked for. <b>With remarks</b> and <b>Not exported</b> show only those rows. Select rows to see them in the model. <b>Show file</b> opens the folder, and <b>Save report...</b> saves the report as a text file for Excel.</p>
 
 <h3 id="csv">CSV</h3>
-<p>Choose the separator (semicolon, comma, tab or your own), the decimal sign, the order <b>X, Y, Z</b> or <b>Y, X, Z</b>, 0 to 6 decimals, headings, and the columns: <b>All</b> (with type, vertex, code, element, layer, source file and your columns with properties), <b>Name, coordinates, code (Civil 3D)</b>, or <b>Coordinates only</b>. <b>Preview</b> shows how the file will look: the first three points, edges, faces and elements.</p>
+<p>Choose the separator (semicolon, comma, tab or your own), the decimal sign, the order <b>X, Y, Z</b> or <b>Y, X, Z</b>, 0 to 6 decimals, headings, and the columns: <b>All</b> (with type, vertex, code, element, layer, source file and the columns with properties of all your lists), <b>Name, coordinates, code (Civil 3D)</b>, or <b>Coordinates only</b>. <b>Preview</b> shows how the file will look: the first three points, edges, faces and elements.</p>
 <div class="scroll"><table>
 <tr><th>Program</th><th>How it arrives</th></tr>
 <tr><td>Excel</td><td>A double click opens the file in columns when the separator and the decimal sign are those of your Windows. Otherwise use Data &gt; From Text/CSV.</td></tr>
@@ -179,33 +188,34 @@
 <tr><td>Surfaces of faces and elements</td><td>3D faces</td></tr>
 <tr><td>Names</td><td>With <b>Export names as text</b> the names of all points, faces, edges and elements are multiline text (MTEXT). Type its height, or leave 0: then it follows from the size of the data.</td></tr>
 <tr><td>Layers</td><td><b>By type</b>: Spark-Points, Spark-Edges, Spark-Faces and Spark-Elements. <b>As in the model</b>: faces, edges and elements are on the layers of the column <i>Layer</i>, those of the source files. Points stay on Spark-Points, and names are always on Spark-Labels.</td></tr>
-<tr><td>Colours</td><td>Written with the objects and layers. AutoCAD 2000 has 255 colours: the nearest one is taken.</td></tr>
+<tr><td>Colours</td><td>Points, edges and faces have the colours of your <a href="#settings">settings</a>, elements those of the model. AutoCAD 2000 has 255 colours: the nearest one is taken.</td></tr>
+<tr><td id="location">Location on the earth</td><td>When a <a href="#systems">coordinate system</a> is chosen, the drawing holds it: the one of the file, or that of the model with <i>Same as the model</i>. AutoCAD shows its tab <b>Geolocation</b> with the maps, and Civil 3D has the zone in the drawing settings. Without a coordinate system the drawing has no location.</td></tr>
 </table></div>
 <p>DWG and DXF keep the full precision.</p>
 <p>Navisworks itself does not know drawings in US survey feet and opens them in a wrong size. For a drawing that goes back into Navisworks choose another unit. IFC files are read correctly in every unit.</p>
 
 <h3 id="ifc">IFC</h3>
 <p>Choose the version: <b>IFC2x3</b>, <b>IFC4</b>, <b>IFC4x1</b>, <b>IFC4x2</b> or <b>IFC4x3</b>. IFC2x3 and IFC4 open in most programs. Every row of your lists becomes one object with its name, code, colour and properties. Points become spheres or cubes in the size you type. An element keeps the same GlobalId in every export, so other programs can compare two files. Where an element has faces and lines, both are in the file, but Navisworks and some other programs show only the faces.</p>
-<h4 id="rule-sets">Rule sets</h4>
-<p>The <b>Rule set</b> decides what the objects are. It holds the IFC version, the rules that give every row its class, and the properties that are written. Choose one in the list; <b>Edit...</b> opens it. The predefined ones look at what the program that made the model writes:</p>
+<h4 id="ifc-settings">IFC Export Settings</h4>
+<p>The <b>IFC Export Settings</b> decide what the objects are. They hold the rules that give every row its class, the properties that are written, and the IFC version to start with. Choose them in the list; <b>Edit...</b> opens them. A version you choose in the window <b>Export</b> is only for the open file. The predefined settings look at what the program that made the model writes:</p>
 <div class="scroll"><table>
-<tr><th>Rule set</th><th>What is looked at</th></tr>
+<tr><th>IFC Export Settings</th><th>What is looked at</th></tr>
 <tr><td>Automatic (best guess)</td><td>Finds out for each element which program it comes from and takes those rules; then the words in its names and layer. The normal choice.</td></tr>
 <tr><td>Revit</td><td>The category, for example Walls, Roofs or Air Terminals, in the languages of Revit; for some also family and type. Rooms, areas and loads are no part of the building: they get the class under <b>Everything else</b>.</td></tr>
 <tr><td>Civil 3D</td><td>The kind of object: surfaces, pipes, structures, corridors, alignments, parcels, points. For blocks and solids the words and the usual codes of the layer, for example <i>V-FIRE-HYDR</i>. Starts with IFC4x3, which has classes for roads.</td></tr>
 <tr><td>Tekla Structures</td><td>IFC class where the file has one; the name, profile and class of the part</td></tr>
 <tr><td>MicroStation, OpenRoads</td><td>Words in the level, cell, feature definition and name. OpenRoads starts with IFC4x3.</td></tr>
 </table></div>
-<p>You can change every rule set, also the predefined ones, and make your own:</p>
+<p>You can change all of them, also the predefined ones, and make your own:</p>
 <div class="scroll"><table>
 <tr><th>Button</th><th>What it does</th></tr>
-<tr><td>Plus</td><td>A new rule set, without rules</td></tr>
-<tr><td>Two sheets</td><td>A copy of the chosen rule set. This is the easiest start: copy the one that fits best and change it.</td></tr>
-<tr><td>Pencil, bin</td><td>Rename and delete a rule set of your own</td></tr>
-<tr><td>Arrow down, arrow up</td><td>Import rule sets from a JSON file, and export the chosen one with the classes of your own in it</td></tr>
-<tr><td>Round arrow</td><td>Puts a predefined rule set that you changed back as it was. It is there only when there is something to put back.</td></tr>
+<tr><td>Plus</td><td>New settings, without rules</td></tr>
+<tr><td>Two sheets</td><td>A copy of the chosen settings. This is the easiest start: copy those that fit best and change them.</td></tr>
+<tr><td>Pencil, bin</td><td>Rename and delete settings of your own</td></tr>
+<tr><td>Arrow down, arrow up</td><td>Import IFC export settings from a JSON file, and export the chosen ones with the classes of your own in them</td></tr>
+<tr><td>Round arrow</td><td>Puts predefined settings that you changed back as they were. It is there only when there is something to put back.</td></tr>
 </table></div>
-<p>Rule sets are saved on your computer, for all models. Elements that already come from an IFC file keep their class: the first rule of the predefined sets does that. The predefined rules are a guess, best for Revit and Civil 3D; levels and names in the other programs follow the standard of each office. Look through the rules before you hand over the file, and change them where a guess is wrong.</p>
+<p>IFC export settings are saved on your computer, for all models; each file remembers which ones it uses and the version you chose for it. Elements that already come from an IFC file keep their class: the first rule of the predefined settings does that. The predefined rules are a guess, best for Revit and Civil 3D; levels and names in the other programs follow the standard of each office. Look through the rules before you hand over the file, and change them where a guess is wrong.</p>
 <h4 id="rules">Rules</h4>
 <p>A rule says: when a property has this value, the row becomes this IFC class. For example <i>Category (Element) is Walls</i> becomes <i>IfcWall</i> with the predefined type <i>SHEAR</i>.</p>
 <ul>
@@ -213,17 +223,18 @@
 <li>Conditions: is, is not, contains, starts with, has a word of, is more than, is less than, has any value. <i>Has a word of</i> looks for whole words, also in names such as <i>BridgeDeck_01</i>; separate several words with a semicolon. The value list shows what your rows have.</li>
 <li><b>And words in the name</b> can stay empty. With words, one of them has to be in the name, family, type or layer of the element too.</li>
 <li>The first rule that fits counts. <b>Add rule...</b> puts the new one first; the arrows move a rule. Beside each rule stands how many rows it gets.</li>
-<li>A predefined set has hundreds of rules. With <b>Only rules that fit</b> you see those that your rows use. The search box looks in all of them.</li>
+<li>Predefined settings have hundreds of rules. With <b>Only rules that fit</b> you see those that your rows use. The search box looks in all of them.</li>
 <li><b>Everything else</b> gets the classes at the bottom.</li>
 <li>A predefined type that the class does not have is written as the type of the object (ObjectType).</li>
 <li>When the version does not have a class, such as IfcKerb before IFC4x3, the next more general one is written, in the end IfcBuildingElementProxy. The window and the report say so.</li>
 </ul>
 <h4 id="own-classes">Classes of your own</h4>
-<p>Click the class of a rule, then <b>New class...</b>. Type a name, for example <i>Noise barrier</i>, and choose the IFC class it is based on. IFC files can only have the classes of the standard: in the file the object is the class it is based on, with your name as its type (USERDEFINED). You can use your classes in all rule sets. <b>Delete class</b> removes one; the class it is based on stands there then.</p>
+<p>Click the class of a rule, then <b>New class...</b>. Type a name, for example <i>Noise barrier</i>, and choose the IFC class it is based on. IFC files can only have the classes of the standard: in the file the object is the class it is based on, with your name as its type (USERDEFINED). You can use your classes in all IFC export settings. <b>Delete class</b> removes one; the class it is based on stands there then.</p>
 <h4>Properties</h4>
 <ul>
 <li><b>All properties of the elements</b> writes them as they are, with a property set for each category of Navisworks. Turn it off for small files, or when the file goes to others who should get only what you choose.</li>
 <li><b>Property set "GeoLink"</b>: name, code, element, layer, source file, and the coordinates of points.</li>
+<li><b>Paths are shortened.</b> Properties of a model can hold folders, for example of the source file or of a picture. In the IFC file only the name of the file is left, such as <i>...\bridge.rvt</i>, because folders can tell the name of a user or of a customer.</li>
 <li><b>Add properties...</b>: give a property another property set, name and type, for example <i>Fire rating (Identity Data)</i> as <i>FireRating</i> in <i>Pset_WallCommon</i>. Lengths, areas and volumes are converted from the units of the source file. Leave the property set empty to fill Name, Description, ObjectType or Tag of the object.</li>
 </ul>
 <p>If a coordinate system is chosen, its EPSG number is in the file. Closed elements are solids with flat faces. Lines that belong to an element with surfaces are in the file, but some programs do not show them.</p>
@@ -233,10 +244,27 @@
 <ol>
 <li><b>Export</b>: the <b>source</b> is the system of the model, the <b>target</b> that of the file you write.</li>
 <li><b>Import</b>: the <b>source</b> is the system of the text file, the <b>target</b> that of the model.</li>
-<li>Navisworks does not know the system of the model, so choose it once. The app remembers it for this model.</li>
+<li>Navisworks does not know the system of the model, so choose it once: in the <a href="#settings">settings</a>, in the window <b>Export</b> or on the tab <b>Import</b>. It is the same setting. The app remembers it for this file, and so it does with the systems of your last export and import.</li>
 </ol>
+<p>The system of the model is also good to have without a conversion: DXF and DWG files then know <a href="#location">where they are</a>, and LandXML and IFC files name the system.</p>
 <p>With <b>&lt;Suggested&gt;</b> at the top of the list of countries, the window shows the systems in which the smallest and largest coordinates of your data are at a sensible place. Or choose your <b>country</b>: the window lists all its systems, with those that <b>fit your data</b> on top. The search box finds systems by name, EPSG number or area. It shows where your data would be on the earth.</p>
 <p class="note">A suggestion is only a suggestion: numbers alone cannot tell the zone or the datum. Check the place, and ask the surveyor of the project when you are not sure.</p>
+<h3 id="outside">The model is outside the area of a coordinate system</h3>
+<p>Every system is made for an area: a country, a state or a zone. The app looks where the smallest and the largest coordinates of the model lie in the chosen system. When that is outside its area, it says so and names the place: when you open the file, in the settings, in the window <b>Export</b> and on the tab <b>Import</b>. You can export all the same, but look first:</p>
+<ul>
+<li>Is it the right system? A wrong zone is the usual reason. <b>Choose...</b> shows those that fit.</li>
+<li>Does the model have coordinates of its own, near 0? Then it lies in no system, and its coordinates cannot be converted. Leave the system at <i>Not set</i>.</li>
+<li>Is one of the files of the model far away from the others? Then only a part of the model is outside.</li>
+</ul>
+<h3 id="sizes">Why are sizes a little different after a conversion?</h3>
+<p>The earth is round and a map is flat. Every map projection makes the ground a little longer or shorter, and each one in its own way. So a length changes when you export it into another coordinate system. The window <b>Export</b> says by how much, for example <i>Lengths become 0.022&nbsp;% longer (22&nbsp;mm in 100&nbsp;m)</i>.</p>
+<ul>
+<li><b>Areas</b> change twice as much, here by 0.044&nbsp;%. A surface that you measure in the source and in the exported file has therefore not the same area, although nothing is missing.</li>
+<li><b>Heights</b> stay as they are.</li>
+<li>Everything is <b>turned</b> a little too, because the north of the grid is not the same direction in both systems.</li>
+<li>To keep all sizes exactly, leave the system of the file at <i>Same as the model</i>.</li>
+</ul>
+<h3 id="accuracy">What to know about conversions</h3>
 <ul>
 <li><b>Heights only change their unit.</b> Height systems are not converted.</li>
 <li>When the datum changes, the app shows how accurate the conversion is. Programs that use the official grid files can be more exact. Do not set out from converted coordinates before you checked them against known points.</li>
@@ -282,7 +310,7 @@
 <h3>Clicks do not add anything</h3>
 <p>Click <b>Pick</b>: the button is filled while clicks count. When you choose another tool of Navisworks (for example Select or Orbit), picking ends; click <b>Pick</b> again. Click on geometry, not on the background. For an edge, zoom in and click closer to it. If rows come to the list but nothing shows in the model, look at <b>Hide points</b>, <b>Hide faces</b> and <b>Hide edges</b>.</p>
 <h3>The IFC class is not the right one</h3>
-<p>Click <b>Edit...</b> beside the rule set: the rules that fit show why an element has its class. Choose the rule set of the program the model comes from, change the rule, or add one. If everything has the same class, look at <b>Everything else</b> at the bottom.</p>
+<p>Click <b>Edit...</b> beside <b>IFC Export Settings</b>: the rules that fit show why an element has its class. Choose the settings of the program the model comes from, change the rule, or add one. If everything has the same class, look at <b>Everything else</b> at the bottom.</p>
 <h3>The lists are empty</h3>
 <p>Every model has <a href="#kept">its own lists</a>. Open the model they belong to, or a collection. After a file was moved or renamed in Windows, the lists that are saved in it count: those of the last time it was saved in Navisworks.</p>
 <h3>The export reports that an element has no geometry</h3>
@@ -290,9 +318,13 @@
 <h3>A LandXML surface has holes or no walls</h3>
 <p>This is the TIN rule of one height for each place (see above). Use DWG, DXF or IFC for solids.</p>
 <h3>The file cannot be written</h3>
-<p>Close it in Excel, AutoCAD or Navisworks and export again, or choose another folder.</p>
+<p>Another program has it open, for example Excel, AutoCAD or Navisworks. The app looks at that before it starts and leaves the file as it is. Close it there, or choose another name.</p>
 <h3>Objects in Civil 3D are far away or too small</h3>
 <p>Check the export units against the drawing units of Civil 3D, the order northing / easting for text files, and the coordinate systems.</p>
+<h3>Lengths or areas in the exported file are a little different</h3>
+<p>That is so when the file is in another coordinate system than the model. See <a href="#sizes">Why are sizes a little different after a conversion?</a></p>
+<h3>AutoCAD does not show the tab Geolocation</h3>
+<p>Choose the coordinate system of the model in the <a href="#settings">settings</a> and export again. The maps need a network and an Autodesk account that is signed in.</p>
 <h3>The text file is read wrongly</h3>
 <p>Click <b>Settings...</b> on the tab Import: choose the separator, the decimal sign, the lines to skip, and what each column is. <b>Swap X and Y</b> helps when the points are mirrored to a far place.</p>
 <h3>Placed points are not where they belong</h3>
@@ -304,10 +336,11 @@
 <li>Elements without an ID or a handle in the source file are found again only by their name, file and place in the selection tree.</li>
 <li>Curves are short straight pieces (tessellated geometry); source geometry has single precision.</li>
 <li>Coordinate systems: heights are not converted between height systems, and official grid files are not used.</li>
+<li>Location of DXF and DWG files: AutoCAD knows about two of three coordinate systems of the app. The others are described in the drawing, with reference points around your data, so that the maps fit there too. The urban grids of Colombia have no location.</li>
 <li>Very large elements and very many placed points take time. The files are written element by element, so they need little memory, but a building with millions of triangles gives a DXF of several gigabytes. While it is written, the same room again is needed on the disk with the temporary folder of Windows. For such models use DWG or IFC, or export single files.</li>
 <li>TIN surfaces leave out walls and undersides.</li>
 <li>Predefined IFC rules are a guess from categories, names and layers: check them before you hand over a file.</li>
-<li>An NWC file cannot keep anything of the app: the list of text files and the placed points are kept in NWF and NWD files only, and the lists of an NWC on your computer only.</li>
+<li>An NWC file cannot keep anything of the app: the list of text files and the placed points are kept in NWF and NWD files only, and the lists and settings of an NWC on your computer only.</li>
 <li>Navisworks Freedom is not supported; Navisworks Simulate is not tested.</li>
 <li>The app is in English.</li>
 </ul>
@@ -340,8 +373,8 @@
 
 <h2>Version history</h2>
 <p><b>1.0.0</b>: first release.</p>
-<p class="muted">&copy; 2026 Stanislau Paulavitski. An independent product. Autodesk, Navisworks, AutoCAD and Civil 3D are registered trademarks of Autodesk, Inc. Excel is a trademark of Microsoft.</p>
+<p class="muted">&copy; 2026 Spark. An independent product. Autodesk, Navisworks, AutoCAD and Civil 3D are registered trademarks of Autodesk, Inc. Excel is a trademark of Microsoft.</p>
 </main>
-<footer class="site-footer"><div class="wrap"><p>GeoLink 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../#support">Support</a></p></div></footer>
+<footer class="site-footer"><div class="wrap"><p>GeoLink 1.0.0 &middot; &copy; 2026 Spark</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../#support">Support</a></p></div></footer>
 </body>
 </html>
