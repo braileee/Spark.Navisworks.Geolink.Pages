@@ -79,10 +79,10 @@
 <h2 id="lists">The lists</h2>
 <ul>
 <li><b>Edit</b>: click a name, a coordinate, a code or a property of your own and type.</li>
-<li><b>Edit several rows</b>: select them with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>, then click a cell of one of them and type. The value goes to all selected rows. Names are the exception, because each one stands only once: use <b>Renumber...</b>. What comes from the model cannot be edited.</li>
+<li><b>Edit several rows</b>: select them with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>, then click a cell of one of them and type. The value goes to all selected rows. Names are the exception, because each one stands only once: use <b>Renumber Name</b>. What comes from the model cannot be edited.</li>
 <li><b>Columns</b> are as wide as their texts; drag the border of a heading to change that. Click a heading to sort.</li>
-<li><b>Show all</b> zooms to the whole list, or to the selected rows when there are several.</li>
-<li><b>Renumber...</b>: new names for the selected rows or all rows, with prefix, first number, step, digits and suffix. The numbers follow the order of the list.</li>
+<li><b>Zoom</b>: a row you click is shown in the model, and so are several selected rows together; <kbd>Ctrl</kbd>+<kbd>A</kbd> shows the whole list. The settings turn this off.</li>
+<li><b>Renumber Name</b>: right-click a name or the heading <i>Name</i>. It gives new names to the selected rows or all rows, with prefix, first number, step, digits and suffix. The numbers follow the order of the list.</li>
 <li><b>Remove</b>: the icon at the end of a row, or <kbd>Delete</kbd> for the selected rows. <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Delete</kbd> empty the list. The model is not touched.</li>
 <li><b>Show in</b>: the units of the lists.</li>
 </ul>
@@ -94,8 +94,8 @@
 <li><b>Snap to</b>: a corner, a corner or an edge, or <i>Off</i>, which keeps the place on the surface you hit.</li>
 <li><b>Zoom to selected rows</b>: a row you click is shown in the model. <b>Names in the model</b>: the names beside the points, faces, edges and elements (at most 500 names at once).</li>
 <li><b>Dock the panel in the window of Navisworks</b>: off, it is a window of its own over Navisworks, also for another screen.</li>
-<li><b>Columns</b>: choose a list; below stand its columns. The bin removes one, also those that are there from the start, such as Element, Layer or Source file. <b>+</b> adds any properties of the elements; for points, faces and edges it is the property of the element they were picked on. <b>Code</b>, a free text of yours such as a survey code, is off at first: add it here. The columns you see are also those in CSV (columns <i>All</i>) and Excel files.</li>
-<li><b>Properties of your own</b>: click <b>+</b>, then <b>New property...</b>, and give it a name and a type: whole number (int), decimal number (double), text of one line (string), text of several lines (text) or yes/no. You type its values in the lists. They go into the exported files and saved sets, and in IFC into the property sets; the model is not changed. <b>Delete property</b> removes one with its values.</li>
+<li><b>Columns</b>: choose a list; below stand its columns. The bin removes one, also those that are there from the start, such as Element, Layer or Source file. <b>Add property</b> below them adds any properties of the elements; for points, faces and edges it is the property of the element they were picked on. <b>Code</b>, a free text of yours such as a survey code, is off at first: add it here. The columns you see are also those in CSV (columns <i>All</i>) and Excel files.</li>
+<li><b>Properties of your own</b>: click <b>Add property</b>, then <b>New property...</b>, and give it a name and a type: whole number (int), decimal number (double), text of one line (string), text of several lines (text) or yes/no. You type its values in the lists. They go into the exported files and saved sets, and in IFC into the property sets; the model is not changed. <b>Delete property</b> removes one with its values.</li>
 <li><b>Recognise elements by</b>: what has to be the same so that an element of a saved set is found again after the model was updated. The normal choice is the ID (Revit, IFC) and the handle (AutoCAD, Civil 3D). You can also take the name, layer, position, size, or a property that is unique in your models, such as a mark. Everything ticked has to be the same; ID and handle count for the elements that have one.</li>
 </ul>
 
