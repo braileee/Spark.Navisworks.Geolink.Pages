@@ -14,7 +14,7 @@
 <main class="page">
 <h1>GeoLink</h1>
 <p class="muted">Help for Navisworks Manage 2022 to 2027 &middot; version 1.0.0 &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="third-party-notices.html">Third-party notices</a></p>
-<p>Take coordinates out of the model: pick points, faces and edges or add whole elements, and export them to CSV, Excel, LandXML, DXF, DWG or IFC. And bring coordinates in: place the points of a text file in the model as spheres or cubes.</p>
+<p>Take coordinates out of the model: pick points, faces and edges or add whole elements, and export them to CSV, Excel, LandXML, DXF, DWG or IFC. And bring coordinates in: place the points of an Excel or text file in the model as spheres or cubes.</p>
 <p><a href="#start">Quick start</a> &middot; <a href="#points">Points</a> &middot; <a href="#faces">Faces</a> &middot; <a href="#lines">Edges</a> &middot; <a href="#elements">Elements</a> &middot; <a href="#files">Files</a> &middot; <a href="#lists">Lists</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#sets">Collections</a> &middot; <a href="#export">Export a file</a> &middot; <a href="#report">Report</a> &middot; <a href="#ifc">IFC</a> &middot; <a href="#systems">Coordinate systems</a> &middot; <a href="#place">Import</a> &middot; <a href="#units">Units</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#subscription">Free trial and subscription</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
 
 <h2 id="start">Quick start</h2>
@@ -24,7 +24,7 @@
 <li>On the main tab <b>Export</b>, collect what you need: <b>Points</b>, <b>Faces</b>, <b>Edges</b> and <b>Elements</b>, or whole <b>Files</b>. Click <b>Pick</b>, then click in the model. <kbd>Esc</kbd> or <kbd>Enter</kbd> ends picking.</li>
 <li>Click <b>Export...</b>, choose the format and the options, and write the file. A <a href="#report">report</a> shows what is in it.</li>
 </ol>
-<p>To put points of a text file into the model, use the main tab <b><a href="#place">Import</a></b>.</p>
+<p>To put points of an Excel or text file into the model, use the main tab <b><a href="#place">Import</a></b>.</p>
 <p><kbd>F1</kbd> in the panel or a window of the app, <kbd>F1</kbd> with the pointer on its ribbon buttons, or the ribbon button <b>Help</b> opens this help in your browser. Without a network the copy installed with the app opens.</p>
 <p class="note"><b>Export</b> leaves your model as it is. What it draws over the model (your points, faces, edges and names) is a display while the panel is open. <b>Import</b> adds an IFC file with your points to the open model, after you chose where that file is saved. When you save the model in Navisworks, your <a href="#kept">lists</a> and <a href="#file-settings">settings</a> are saved in its file too.</p>
 
@@ -243,9 +243,9 @@
 <p>You need this only when the file has to be in another coordinate system than the model. Otherwise leave the system of the file at <i>Same as the model</i>: coordinates are then exported or placed as they are, with only their units converted. The conversion works both ways, for export and for import.</p>
 <ol>
 <li><b>Export</b>: the <b>source</b> is the system of the model, the <b>target</b> that of the file you write.</li>
-<li><b>Import</b>: the <b>source</b> is the system of the text file, the <b>target</b> that of the model.</li>
+<li><b>Import</b>: the <b>source</b> is the system of the file with points, the <b>target</b> that of the model.</li>
 <li>Navisworks does not know the system of the model. The app <a href="#read-system">reads it from its files</a>; when they have none, choose it once: in the <a href="#settings">settings</a>, in the window <b>Export</b> or in the <b>Reading settings</b> of Import. It is the same setting everywhere, and the app remembers it for this file.</li>
-<li>The app also remembers the target of your last export for this file, and the source of every text file.</li>
+<li>The app also remembers the target of your last export for this file, and the source of every file with points.</li>
 </ol>
 <p>The system of the model is also good to have without a conversion: DXF and DWG files then know <a href="#location">where they are</a>, and LandXML and IFC files name the system.</p>
 <h3 id="read-system">The system is read from the files of the model</h3>
@@ -293,14 +293,22 @@
 </ul>
 <p>The systems come from the EPSG Geodetic Parameter Dataset, owned by IOGP. See the <a href="third-party-notices.html">notices</a>.</p>
 
-<h2 id="place">Import: points of text files in the model</h2>
+<h2 id="place">Import: points of Excel and text files in the model</h2>
 <ol>
-<li>On the main tab <b>Import</b>, click <b>Add...</b> or drop files on the tab. It is a text file with one point on each line: CSV, TXT, XYZ and similar. Save an Excel table as CSV first.</li>
-<li>The window <b>Reading settings</b> shows the first lines. The separator, the decimal sign, the columns and the units, when a heading names them, are detected; correct them if needed. Here you also choose <b>Sphere</b> or <b>Cube</b>, the size and the units. If the file is in another <a href="#systems">coordinate system</a> than the model, choose the <b>source</b> (file) and the <b>target</b> (model). Click <b>OK</b>.</li>
-<li>Check the points: they are shown over the model, and a row you click is zoomed to, as on the tab Export. Lines that are not points are counted and the first one is explained. Rows you do not need: the bin, which also removes all selected rows, or <kbd>Delete</kbd>. The text file itself is not changed.</li>
+<li>On the main tab <b>Import</b>, click <b>Add...</b> or drop files on the tab: Excel workbooks (.xlsx, .xlsm and the old .xls) or text files (CSV, TXT, XYZ and similar), with one point on each row or line. Excel does not have to be installed, and the file can be open in it: the app reads what was saved last.</li>
+<li>The window <b>Reading settings</b> shows the first lines. The separator, the decimal sign, the columns and the units, when a heading names them, are detected; correct them if needed. An <a href="#excel">Excel workbook</a> has the choice <b>Sheet</b> instead of separator and decimal sign. Here you also choose <b>Sphere</b> or <b>Cube</b>, the size and the units. If the file is in another <a href="#systems">coordinate system</a> than the model, choose the <b>source</b> (file) and the <b>target</b> (model). Click <b>OK</b>.</li>
+<li>Check the points: they are shown over the model, and a row you click is zoomed to, as on the tab Export. Lines that are not points are counted and the first one is explained, with the number the row has in Excel. Rows you do not need: the bin, which also removes all selected rows, or <kbd>Delete</kbd>. The file itself is not changed.</li>
 <li>Click <b>Place in model</b> and choose where the IFC file is saved.</li>
 </ol>
-<p><b>The list of files.</b> The box at the top holds all text files of this model; choose the one you want to see. <b>Rename...</b> gives it another name in the list. <b>Delete</b> takes it out of the list and, if you want, its placed points out of the model; the text file stays on the disk. <b>Settings...</b> opens the reading settings of the chosen file.</p>
+<p><b>The list of files.</b> The box at the top holds all files with points of this model; choose the one you want to see. <b>Rename...</b> gives it another name in the list. <b>Delete</b> takes it out of the list and, if you want, its placed points out of the model; the file itself stays on the disk. <b>Settings...</b> opens the reading settings of the chosen file.</p>
+<h3 id="excel">Excel workbooks</h3>
+<ul>
+<li><b>Sheet</b>: the app opens the first sheet with headings for X and Y and points below them, else the one with the most points. Choose another one if needed. Hidden sheets are not offered; hidden rows and columns are read too.</li>
+<li><b>More than one sheet</b>: click <b>Add...</b> again, take the same workbook and choose the other sheet. Every sheet is an entry of its own in the list, with its own settings.</li>
+<li>The table can begin in any row and column. Columns without a heading are called as in Excel, for example <i>Column C</i>; empty ones are not used.</li>
+<li>Numbers are read exactly (15 digits), also when the cell shows fewer decimals. Numbers that are text in Excel are read too, also with a decimal comma. Of a formula its result counts; if a program saved the workbook without results, open it in Excel and save it.</li>
+<li>A workbook with a password cannot be read: save a copy without one. The same goes for .xlsb and .ods: save it as .xlsx.</li>
+</ul>
 <h3 id="columns">What each column becomes</h3>
 <p>Choose it above each column in the window <b>Reading settings</b>:</p>
 <ul>
@@ -308,13 +316,13 @@
 <li><b>As it is</b>: the column keeps its heading and becomes a property of the points in the model. This is the normal choice for all other columns.</li>
 <li><b>Not used</b>: the column does not come into the model, and the list does not show it.</li>
 </ul>
-<h3 id="reading">Every text file has its own settings</h3>
-<p>Separator, columns, shape, size, units and source system belong to the text file and are kept in the list of the model. <b>Settings...</b> changes them at any time, also when the points are in the model already: they are then written and read again, and follow with their place, shape, size, unit and properties. They also follow when you choose another system for the model or another colour for imported points. Navisworks then also reads other files of the model again if they changed.</p>
-<p class="note"><b>NWC files can't save the list and the placed points.</b> Save the model as NWF or NWD in Navisworks to keep them. The model then holds the names and places of the text files, not their points: when a text file was moved or deleted, the app says so.</p>
+<h3 id="reading">Every file has its own settings</h3>
+<p>Separator or sheet, columns, shape, size, units and source system belong to the file and are kept in the list of the model. <b>Settings...</b> changes them at any time, also when the points are in the model already: they are then written and read again, and follow with their place, shape, size, unit and properties. They also follow when you choose another system for the model or another colour for imported points. Navisworks then also reads other files of the model again if they changed.</p>
+<p class="note"><b>NWC files can't save the list and the placed points.</b> Save the model as NWF or NWD in Navisworks to keep them. The model then holds the names and places of the files, not their points: when a file was moved or deleted, the app says so.</p>
 <p><b>Saved settings.</b> In the window <b>Reading settings</b>, <b>New...</b> keeps the choices under a name for other files of the same kind. The chosen settings are the ones that count; <b>Rename...</b> and <b>Delete</b> are for them.</p>
 <p>The app writes an IFC file with one object for each point and appends it to the open model, as Navisworks does with <i>Append</i>. Each object has the name, the coordinates, the unit and the source file of its point as properties, and the columns that are used. The points are part of the model for others only after you save it in Navisworks.</p>
 <ul>
-<li><b>Change the points</b>: change their <a href="#reading">settings</a>, and the points in the model follow. After you removed rows or changed the text file, place again and choose the same IFC file. The app asks, then replaces the points. Points that are inside an NWD stay as they are: change them in the NWF it was made from.</li>
+<li><b>Change the points</b>: change their <a href="#reading">settings</a>, and the points in the model follow. After you removed rows or changed the file with points, place again and choose the same IFC file. The app asks, then replaces the points. Points that are inside an NWD stay as they are: change them in the NWF it was made from.</li>
 <li><b>Take the points away</b>: <b>Delete</b> beside the list of files, or delete the IFC file in the Selection Tree of Navisworks. In Navisworks 2022, and in an NWD, only the second way works. The IFC file on the disk stays until you delete it.</li>
 <li>At most 100,000 points at once; the app asks above 10,000. Without a column for Z the points are at height 0.</li>
 </ul>
@@ -357,8 +365,8 @@
 <p>Look whether the drawing has one: in AutoCAD the command <code>GEOGRAPHICLOCATION</code>, in Civil 3D the zone in the drawing settings. In Revit look at the window <b>Location</b>, in MicroStation at <b>Geographic Coordinate System</b>. Save the file and open the model again. Does the app say that Navisworks reads US survey feet as centimeters or another unit? Navisworks does not know this unit. Right-click the file in the selection tree, click <b>Units and Transform</b> and choose <b>Feet</b>: then the numbers are right, and the app takes the system. For an NWC or NWD the source file has to be in its folder or beside it. See <a href="#read-system">what is read</a>.</p>
 <h3>AutoCAD does not show the tab Geolocation</h3>
 <p>Choose the coordinate system of the model in the <a href="#settings">settings</a> and export again. The maps need a network and an Autodesk account that is signed in.</p>
-<h3>The text file is read wrongly</h3>
-<p>Click <b>Settings...</b> on the tab Import: choose the separator, the decimal sign, the lines to skip, and what each column is. When the points are mirrored to a far place, X and Y are swapped: choose <b>X (east)</b> above the column that is Y now.</p>
+<h3>The file with points is read wrongly</h3>
+<p>Click <b>Settings...</b> on the tab Import: choose the separator and the decimal sign, or the sheet of an Excel workbook, the lines to skip, and what each column is. When the points are mirrored to a far place, X and Y are swapped: choose <b>X (east)</b> above the column that is Y now.</p>
 <h3>Placed points are not where they belong</h3>
 <p>Click <b>Settings...</b> on the tab Import and check the units and the two coordinate systems. If the app says that Navisworks did not put the points at their coordinates, look at <i>Options &gt; File Readers &gt; IFC</i> in Navisworks.</p>
 
@@ -372,7 +380,7 @@
 <li>Very large elements and very many placed points take time. The files are written element by element, so they need little memory, but a building with millions of triangles gives a DXF of several gigabytes. While it is written, the same room again is needed on the disk with the temporary folder of Windows. For such models use DWG or IFC, or export single files.</li>
 <li>TIN surfaces leave out walls and undersides.</li>
 <li>Predefined IFC rules are a guess from categories, names and layers: check them before you hand over a file.</li>
-<li>An NWC file cannot keep anything of the app: the list of text files and the placed points are kept in NWF and NWD files only, and the lists and settings of an NWC on your computer only.</li>
+<li>An NWC file cannot keep anything of the app: the list of files with points and the placed points are kept in NWF and NWD files only, and the lists and settings of an NWC on your computer only.</li>
 <li>Navisworks Freedom is not supported; Navisworks Simulate is not tested.</li>
 <li>The app is in English.</li>
 </ul>
