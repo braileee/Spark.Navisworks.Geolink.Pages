@@ -100,7 +100,7 @@
 <ul>
 <li><b>Names</b>: the prefix and the next number for points, faces and edges, and the property that is the name of an element. <i>Name in Navisworks</i> is the normal one. Names you typed stay.</li>
 <li><b>Snap to</b>: a corner, a corner or an edge, or <i>Off</i>, which keeps the place on the surface you hit.</li>
-<li><b>System</b>: the coordinate system the model is in. The app <a href="#read-system">reads it from the DWG, DXF and IFC files</a> of the model when they have one; the line below says from which file. Otherwise choose it once here. Export and Import take it over. When the coordinates of the model fit a system, the app suggests it. See <a href="#systems">Coordinate systems</a>.</li>
+<li><b>System</b>: the coordinate system the model is in. The app <a href="#read-system">reads it from the DWG, DXF, IFC, RVT and DGN files</a> of the model when they have one; the line below says from which file. Otherwise choose it once here. Export and Import take it over. When the coordinates of the model fit a system, the app suggests it. See <a href="#systems">Coordinate systems</a>.</li>
 <li><b>Show in</b>: the units of the lists and of the export.</li>
 <li><b>Zoom to selected rows</b>: a row you click is shown in the model.</li>
 <li><b>Hide all names</b>: no names beside the points, faces, edges and elements. At most 500 names are shown at once.</li>
@@ -255,14 +255,17 @@
 <tr><th>File</th><th>What is read</th></tr>
 <tr><td>DWG, DXF</td><td>The system of <b>Geolocation</b> in AutoCAD (<code>GEOGRAPHICLOCATION</code>), or the zone in the drawing settings of Civil 3D and AutoCAD Map 3D</td></tr>
 <tr><td>IFC</td><td>IFC4 and newer: <code>IfcProjectedCRS</code>. IFC2x3: the property set <code>ePSet_ProjectedCRS</code></td></tr>
-<tr><td>NWC, NWD</td><td>They do not keep the system. The app reads the DWG, DXF or IFC file they were made from, when it is still in its folder or beside the NWC or NWD.</td></tr>
-<tr><td>RVT, DGN and others</td><td>Cannot be read: choose the system yourself.</td></tr>
+<tr><td>NWC, NWD</td><td>They do not keep the system. The app reads the file they were made from, when it is still in its folder or beside the NWC or NWD.</td></tr>
+<tr><td>RVT</td><td>The system that the Revit model got with <b>Acquire Coordinates</b> from a linked file that has one. Revit shows it in the window <b>Location</b>. Models that never got one have none. An NWC that Revit exported does not name its model: the app looks for an RVT file with the same name beside it.</td></tr>
+<tr><td>DGN</td><td>The <b>Geographic Coordinate System</b> of MicroStation and OpenRoads (V8 files; V7 files have none). When only some models of the file have one, the first of them counts.</td></tr>
+<tr><td>Others</td><td>Cannot be read: choose the system yourself.</td></tr>
 </table></div>
 <ul>
 <li><b>Your choice counts.</b> A system that you chose yourself stays, and so does <i>Not set</i>. When the files have another one, the app says so, and <b>Use</b> takes it.</li>
 <li><b>Files with different systems</b>: nothing is set. The app says which file has which system, and the window <b>Coordinate system</b> shows them at the top. Choose the one the model is in.</li>
 <li><b>Files with coordinates of their own</b>, for example near 0, can have a system all the same. It is not taken, because the model does not lie there; the app tells you.</li>
-<li>Files that are only in the cloud, for example in OneDrive, are not downloaded for this.</li>
+<li><b>Systems that only your office has</b>, such as a grid of your own in MicroStation: the app tells you the name, but it cannot convert them.</li>
+<li>Files that are only in the cloud, for example in OneDrive, are not downloaded for this. Of a large RVT file on a server only a part is read.</li>
 <li>The files are only read, never changed.</li>
 </ul>
 <h3 id="find-system">Find a system</h3>
@@ -352,7 +355,7 @@
 <h3>Lengths or areas in the exported file are a little different</h3>
 <p>That is so when the file is in another coordinate system than the model. See <a href="#sizes">Why are sizes a little different after a conversion?</a></p>
 <h3>The app does not find the coordinate system of the model</h3>
-<p>Look whether the drawing has one: in AutoCAD the command <code>GEOGRAPHICLOCATION</code>, in Civil 3D the zone in the drawing settings. Save the drawing and open the model again. For an NWC or NWD the drawing has to be in its folder or beside it. See <a href="#read-system">what is read</a>.</p>
+<p>Look whether the drawing has one: in AutoCAD the command <code>GEOGRAPHICLOCATION</code>, in Civil 3D the zone in the drawing settings. In Revit look at the window <b>Location</b>, in MicroStation at <b>Geographic Coordinate System</b>. Save the file and open the model again. Does the app say that Navisworks reads US survey feet as centimeters or another unit? Navisworks does not know this unit. Right-click the file in the selection tree, click <b>Units and Transform</b> and choose <b>Feet</b>: then the numbers are right, and the app takes the system. For an NWC or NWD the source file has to be in its folder or beside it. See <a href="#read-system">what is read</a>.</p>
 <h3>AutoCAD does not show the tab Geolocation</h3>
 <p>Choose the coordinate system of the model in the <a href="#settings">settings</a> and export again. The maps need a network and an Autodesk account that is signed in.</p>
 <h3>The text file is read wrongly</h3>
