@@ -64,7 +64,7 @@
 <p>Click <b>Pick</b>, then click elements in the model or in the <b>Selection Tree</b> of Navisworks. The element under the pointer is shown. A group or a file that you choose in the tree counts as one element. If several elements are selected already when you click <b>Pick</b>, the app asks whether to add them.</p>
 <p id="search-sets"><b>Add from sets...</b> adds everything visible in the search sets and selection sets of the open file, object by object: each wall, door or pipe is a row. An object is the first thing below the files, layers and storeys of the selection tree; its parts belong to it. A search set is searched at that moment. What is in the list already is not added again.</p>
 <p>Select one or several rows: these elements are zoomed to, selected in Navisworks and drawn on top of everything, so you see them behind others too.</p>
-<p>An element has the name it has in Navisworks. With <b>Name</b> above the list you can choose a property instead, for example a mark. The rows that are in the list already follow, names you typed stay. The same choice is in the <a href="#settings">settings</a>.</p>
+<p>An element has the name it has in Navisworks. In the <a href="#settings">settings</a>, tab <b>Names</b>, you can choose a property instead, for example a mark. The rows that are in the list already follow, names you typed stay.</p>
 <p>The visible geometry of an element, with everything below it in the selection tree, is read when you export. Hidden parts are left out. Large elements take time; a progress bar lets you cancel.</p>
 
 <h2 id="files">Files</h2>
@@ -83,7 +83,7 @@
 <li><b>Zoom</b>: a row you click is shown in the model, and so are several selected rows together; <kbd>Ctrl</kbd>+<kbd>A</kbd> shows the whole list. The settings turn this off.</li>
 <li><b>Esc</b>, in the panel or in the model view, ends picking and unselects the rows.</li>
 <li><b>Renumber Name</b>: right-click a name or the heading <i>Name</i>. It gives new names to the selected rows or all rows, with prefix, first number, step, digits and suffix. The numbers follow the order of the list.</li>
-<li><b>Remove</b>: the icon at the end of a row, or <kbd>Delete</kbd> for the selected rows. <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Delete</kbd> empty the list. The model is not touched.</li>
+<li><b>Remove</b>: the bin at the end of a row. In a row that is selected it removes all selected rows, as <kbd>Delete</kbd> does. <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Delete</kbd> empty the list. The model is not touched.</li>
 <li><b>Save...</b> below the list saves all lists as a <a href="#sets">collection</a>.</li>
 </ul>
 <h3 id="kept">Every model has its own lists</h3>
@@ -96,15 +96,13 @@
 </ul>
 
 <h2 id="settings">Settings</h2>
-<p>The gear at the bottom of the panel. Every change counts at once, for the open file.</p>
+<p>The gear at the bottom of the panel. Every change counts at once, for the open file. The window has a tab for each part.</p>
 <ul>
 <li><b>Names</b>: the prefix and the next number for points, faces and edges, and the property that is the name of an element. <i>Name in Navisworks</i> is the normal one. Names you typed stay.</li>
-<li><b>Snap to</b>: a corner, a corner or an edge, or <i>Off</i>, which keeps the place on the surface you hit.</li>
-<li><b>System</b>: the coordinate system the model is in. The app <a href="#read-system">reads it from the DWG, DXF, IFC, RVT and DGN files</a> of the model when they have one; the line below says from which file. Otherwise choose it once here. Export and Import take it over. When the coordinates of the model fit a system, the app suggests it. See <a href="#systems">Coordinate systems</a>.</li>
-<li><b>Show in</b>: the units of the lists and of the export.</li>
-<li><b>Zoom to selected rows</b>: a row you click is shown in the model.</li>
-<li><b>Hide all names</b>: no names beside the points, faces, edges and elements. At most 500 names are shown at once.</li>
-<li><b>Dock the panel in the window of Navisworks</b>: off, it is a window of its own over Navisworks, also for another screen.</li>
+<li><b>Picking</b>: <b>Snap to</b> a corner, a corner or an edge, or <i>Off</i>, which keeps the place on the surface you hit.</li>
+<li><b>Coordinates</b>: <b>System</b> is the coordinate system the model is in. The app <a href="#read-system">reads it from the DWG, DXF, IFC, RVT and DGN files</a> of the model when they have one. <b>Read from</b> says from which file: the first one that has a system, or the one you choose there. Otherwise choose it once here. Export and Import take it over. When the coordinates of the model fit a system, the app suggests it. See <a href="#systems">Coordinate systems</a>. <b>Show in</b>: the units of the lists and of the export.</li>
+<li><b>In the model</b>: <b>Zoom to selected rows</b> shows a row you click in the model. <b>Hide all names</b>: no names beside the points, faces, edges and elements. At most 500 names are shown at once.</li>
+<li><b>Panel</b>: <b>Dock the panel in the window of Navisworks</b>. Off, it is a window of its own over Navisworks, also for another screen.</li>
 <li><b>Columns</b>: choose a list; below stand its columns. The bin removes one, also those that are there from the start, such as Element, Layer or Source file. <b>Add property</b> below them adds any properties of the elements; for points, faces and edges it is the property of the element they were picked on. <b>Code</b>, a free text of yours such as a survey code, is off at first: add it here. The columns you see are also those in CSV (columns <i>All</i>) and Excel files.</li>
 <li><b>Properties of your own</b>: click <b>Add property</b>, then <b>New property...</b>, and give it a name and a type: whole number (int), decimal number (double), text of one line (string), text of several lines (text) or yes/no. You type its values in the lists. They go into the exported files and collections, and in IFC into the property sets; the elements of the model are not changed. <b>Delete property</b> removes one with its values.</li>
 <li><b>Colours</b>: of points, faces, edges and names in the model, of imported points, of the selected rows, of what is under the pointer, and of a line you draw. <b>More...</b> at the end of each list takes any other colour. <b>Default colours</b> puts all of them back. Points, faces and edges have their colour in DXF, DWG and IFC files too; elements keep the colour they have in the model.</li>
@@ -131,7 +129,7 @@
 <tr><td>Add to lists</td><td>Puts the content after the rows of the lists. What is there already is not added again.</td></tr>
 <tr><td>Export...</td><td>Writes the collection to a file and leaves the lists as they are</td></tr>
 </table></div>
-<p id="remove-rows"><b>Remove rows</b> with the bin at the end of a row, or select several rows with <kbd>Ctrl</kbd> or <kbd>Shift</kbd> and press <kbd>Delete</kbd>. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all of them. The collection is saved at once, so the app asks first when there are more than five. Your lists and the model stay as they are. <kbd>Esc</kbd> unselects the rows; without a selection it closes the window.</p>
+<p id="remove-rows"><b>Remove rows</b> with the bin at the end of a row, or select several rows with <kbd>Ctrl</kbd> or <kbd>Shift</kbd> and press <kbd>Delete</kbd> or the bin of one of them. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all of them. The collection is saved at once, so the app asks first when there are more than five. Your lists and the model stay as they are. <kbd>Esc</kbd> unselects the rows; without a selection it closes the window.</p>
 <h3 id="changes">What changed since the collection was saved</h3>
 <p>The column <b>In the model</b> compares every row with the open model: <i>Unchanged</i>, <i>Not in the model</i>, or what is different, for example <i>Moved by 2 m</i>, another size, layer, name or property. <b>Only changes</b> hides the rest. A line below the name also tells when the lists have something that is not saved in the collection.</p>
 <ul>
@@ -197,6 +195,7 @@
 
 <h3 id="ifc">IFC</h3>
 <p>Choose the version: <b>IFC2x3</b>, <b>IFC4</b>, <b>IFC4x1</b>, <b>IFC4x2</b> or <b>IFC4x3</b>. IFC2x3 and IFC4 open in most programs. Every row of your lists becomes one object with its name, code, colour and properties. Points become spheres or cubes in the size you type. An element keeps the same GlobalId in every export, so other programs can compare two files. Where an element has faces and lines, both are in the file, but Navisworks and some other programs show only the faces.</p>
+<p id="ifc-names"><b>Names.</b> With <b>Export names as text</b> the names of points, faces, edges and elements can be read in the model that opens the file. They stand beside points and edges, on faces and on top of elements. Type the height of the letters, or leave 0: then it follows from the size of the data. Every name is an object of its own, an <i>IfcAnnotation</i> of the type <i>Text</i>, so you can hide them all in other programs. The letters are flat shapes, because Navisworks and most viewers do not show the texts of IFC. This is off at first: many names make the file larger.</p>
 <h4 id="ifc-settings">IFC Export Settings</h4>
 <p>The <b>IFC Export Settings</b> decide what the objects are. They hold the rules that give every row its class, the properties that are written, and the IFC version to start with. Choose them in the list; <b>Edit...</b> opens them. A version you choose in the window <b>Export</b> is only for the open file. The predefined settings look at what the program that made the model writes:</p>
 <div class="scroll"><table>
@@ -225,7 +224,7 @@
 <li><b>And words in the name</b> can stay empty. With words, one of them has to be in the name, family, type or layer of the element too.</li>
 <li>The first rule that fits counts. <b>Add rule...</b> puts the new one first; the arrows move a rule. Beside each rule stands how many rows it gets.</li>
 <li>Predefined settings have hundreds of rules. With <b>Only rules that fit</b> you see those that your rows use. The search box looks in all of them.</li>
-<li><b>Everything else</b> gets the classes at the bottom.</li>
+<li><b>Everything else</b> gets the classes at the bottom. At first this is <i>IfcBuildingElementProxy</i> for elements, points and faces, and <i>IfcAnnotation</i> for edges; you can change it.</li>
 <li>A predefined type that the class does not have is written as the type of the object (ObjectType).</li>
 <li>When the version does not have a class, such as IfcKerb before IFC4x3, the next more general one is written, in the end IfcBuildingElementProxy. The window and the report say so.</li>
 </ul>
@@ -250,7 +249,7 @@
 </ol>
 <p>The system of the model is also good to have without a conversion: DXF and DWG files then know <a href="#location">where they are</a>, and LandXML and IFC files name the system.</p>
 <h3 id="read-system">The system is read from the files of the model</h3>
-<p>When you open a model, the app looks into its source files. A system that they have becomes the system of the model, and the app says from which file, for example <i>Read from "road.dwg"</i>.</p>
+<p>When you open a model, the app looks into its source files. A system that they have becomes the system of the model, and <b>Read from</b> shows the file, for example <i>First file with a system (road.dwg)</i>.</p>
 <div class="scroll"><table>
 <tr><th>File</th><th>What is read</th></tr>
 <tr><td>DWG, DXF</td><td>The system of <b>Geolocation</b> in AutoCAD (<code>GEOGRAPHICLOCATION</code>), or the zone in the drawing settings of Civil 3D and AutoCAD Map 3D</td></tr>
@@ -262,7 +261,7 @@
 </table></div>
 <ul>
 <li><b>Your choice counts.</b> A system that you chose yourself stays, and so does <i>Not set</i>. When the files have another one, the app says so, and <b>Use</b> takes it.</li>
-<li><b>Several files in one NWF or NWD</b>: the system of the first file that has one counts, in the order of the selection tree. When others have different systems, the app names them, and the window <b>Coordinate system</b> shows them all at the top: choose another one there if the first is not right.</li>
+<li><b>Several files in one NWF or NWD</b>: the system of the first file that has one counts, in the order of the selection tree. When others have different systems, the app names them. If the first is not right, choose the file under <b>Read from</b>: in the settings, in the window <b>Export</b> or in the <b>Reading settings</b> of Import. It lists all files of the model with their systems. The app remembers the file for this model; <i>First file with a system</i> goes back.</li>
 <li><b>Files with coordinates of their own</b>, for example near 0, can have a system all the same. It is not taken, because the model does not lie there; the app tells you.</li>
 <li><b>Systems that only your office has</b>, such as a grid of your own in MicroStation: the app tells you the name, but it cannot convert them.</li>
 <li>Files that are only in the cloud, for example in OneDrive, are not downloaded for this. Of a large RVT file on a server only a part is read.</li>
@@ -298,7 +297,7 @@
 <ol>
 <li>On the main tab <b>Import</b>, click <b>Add...</b> or drop files on the tab. It is a text file with one point on each line: CSV, TXT, XYZ and similar. Save an Excel table as CSV first.</li>
 <li>The window <b>Reading settings</b> shows the first lines. The separator, the decimal sign, the columns and the units, when a heading names them, are detected; correct them if needed. Here you also choose <b>Sphere</b> or <b>Cube</b>, the size and the units. If the file is in another <a href="#systems">coordinate system</a> than the model, choose the <b>source</b> (file) and the <b>target</b> (model). Click <b>OK</b>.</li>
-<li>Check the points: they are shown over the model, and a row you click is zoomed to, as on the tab Export. Lines that are not points are counted and the first one is explained. Rows you do not need: the bin, or <kbd>Delete</kbd> for the selected ones. The text file itself is not changed.</li>
+<li>Check the points: they are shown over the model, and a row you click is zoomed to, as on the tab Export. Lines that are not points are counted and the first one is explained. Rows you do not need: the bin, which also removes all selected rows, or <kbd>Delete</kbd>. The text file itself is not changed.</li>
 <li>Click <b>Place in model</b> and choose where the IFC file is saved.</li>
 </ol>
 <p><b>The list of files.</b> The box at the top holds all text files of this model; choose the one you want to see. <b>Rename...</b> gives it another name in the list. <b>Delete</b> takes it out of the list and, if you want, its placed points out of the model; the text file stays on the disk. <b>Settings...</b> opens the reading settings of the chosen file.</p>
