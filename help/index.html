@@ -79,7 +79,7 @@
 <ul>
 <li><b>Edit</b>: click a name, a coordinate, a code or a property of your own and type.</li>
 <li><b>Edit several rows</b>: select them with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>, then click a cell of one of them and type. The value goes to all selected rows. Names are the exception, because each one stands only once: use <b>Renumber Name</b>. What comes from the model cannot be edited.</li>
-<li><b>Columns</b> are as wide as their texts; drag the border of a heading to change that. Click a heading to sort.</li>
+<li><b>Columns</b> are as wide as their texts; drag the border of a heading to change that. Drag a heading to another place to move its column. Click a heading to sort. Cells with a frame, and a pencil in the heading, can be edited; grey ones come from the model.</li>
 <li><b>Zoom</b>: a row you click is shown in the model, and so are several selected rows together; <kbd>Ctrl</kbd>+<kbd>A</kbd> shows the whole list. The settings turn this off.</li>
 <li><b>Esc</b>, in the panel or in the model view, ends picking and unselects the rows.</li>
 <li><b>Renumber Name</b>: right-click a name or the heading <i>Name</i>. It gives new names to the selected rows or all rows, with prefix, first number, step, digits and suffix. The numbers follow the order of the list.</li>
@@ -104,7 +104,7 @@
 <li><b>In the model</b>: <b>Zoom to selected rows</b> shows a row you click in the model. <b>Hide all names</b>: no names beside the points, faces, edges and elements. At most 500 names are shown at once.</li>
 <li><b>Panel</b>: <b>Dock the panel in the window of Navisworks</b>. Off, it is a window of its own over Navisworks, also for another screen.</li>
 <li><b>Columns</b>: choose a list; below stand its columns. The bin removes one, also those that are there from the start, such as Element, Layer or Source file. <b>Add property</b> below them adds any properties of the elements; for points, faces and edges it is the property of the element they were picked on. <b>Code</b>, a free text of yours such as a survey code, is off at first: add it here. The columns you see are also those in CSV (columns <i>All</i>) and Excel files.</li>
-<li><b>Properties of your own</b>: click <b>Add property</b>, then <b>New property...</b>, and give it a name and a type: whole number (int), decimal number (double), text of one line (string), text of several lines (text) or yes/no. You type its values in the lists. They go into the exported files and collections, and in IFC into the property sets; the elements of the model are not changed. <b>Delete property</b> removes one with its values.</li>
+<li><b>Properties of your own</b>: click <b>Add property</b>, then <b>New property...</b>, and give it a name and a type: whole number (int), decimal number (double), text of one line (string), text of several lines (text) or yes/no. <b>Description</b> is there from the start, in all lists. You type the values in the lists; what you type for a file in the list <i>Files</i> goes to every object that is exported from it. They go into the exported files and collections, and in IFC into the property sets; the elements of the model are not changed. The pencil beside a property of your own renames it, and its values stay; a name you gave it in the IFC export settings stays too. <b>Delete property</b> removes one with its values.</li>
 <li><b>Colours</b>: of points, faces, edges and names in the model, of imported points, of the selected rows, of what is under the pointer, and of a line you draw. <b>More...</b> at the end of each list takes any other colour. <b>Default colours</b> puts all of them back. Points, faces and edges have their colour in DXF, DWG and IFC files too; elements keep the colour they have in the model.</li>
 </ul>
 <h3 id="file-settings">Every file has its own settings</h3>
@@ -220,8 +220,9 @@
 <p>A rule says: when a property has this value, the row becomes this IFC class. For example <i>Category (Element) is Walls</i> becomes <i>IfcWall</i> with the predefined type <i>SHEAR</i>.</p>
 <ul>
 <li>For a point, face or edge the property is that of the element it was picked on. Name, code, layer and source file of the row can be used too.</li>
-<li>Conditions: is, is not, contains, starts with, has a word of, is more than, is less than, has any value. <i>Has a word of</i> looks for whole words, also in names such as <i>BridgeDeck_01</i>; separate several words with a semicolon. The value list shows what your rows have.</li>
-<li><b>And words in the name</b> can stay empty. With words, one of them has to be in the name, family, type or layer of the element too.</li>
+<li>The conditions suit the values. Texts: is, is not, contains, starts with, has a word of, has a value. Numbers: equals, does not equal, is more than, is less than, has a value. Yes/no: is, is not, has a value. The value list shows what your rows have; you can type another value.</li>
+<li><b>Has a word of</b> looks for whole words, also in names such as <i>BridgeDeck_01</i>. Click the value to open its list: type a word and press Enter to add it; the bin deletes one.</li>
+<li>Some predefined rules also need a word in the name, family, type or layer of the element. It stands below the rule.</li>
 <li>The first rule that fits counts. <b>Add rule...</b> puts the new one first; the arrows move a rule. Beside each rule stands how many rows it gets.</li>
 <li>Predefined settings have hundreds of rules. With <b>Only rules that fit</b> you see those that your rows use. The search box looks in all of them.</li>
 <li><b>Everything else</b> gets the classes at the bottom. At first this is <i>IfcBuildingElementProxy</i> for elements, points and faces, and <i>IfcAnnotation</i> for edges; you can change it.</li>
@@ -232,8 +233,8 @@
 <p>Click the class of a rule, then <b>New class...</b>. Type a name, for example <i>Noise barrier</i>, and choose the IFC class it is based on. IFC files can only have the classes of the standard: in the file the object is the class it is based on, with your name as its type (USERDEFINED). You can use your classes in all IFC export settings. <b>Delete class</b> removes one; the class it is based on stands there then.</p>
 <h4>Properties</h4>
 <ul>
-<li><b>All properties of the elements</b> writes them as they are, with a property set for each category of Navisworks. Turn it off for small files, or when the file goes to others who should get only what you choose.</li>
-<li><b>Property set "GeoLink"</b>: name, code, element, layer, source file, and the coordinates of points.</li>
+<li><b>Export all properties and property sets from Navisworks</b> writes the properties of the elements as they are, with a property set for each category of Navisworks. Turn it off for small files, or when the file goes to others who should get only what you choose.</li>
+<li><b>Export GeoLink properties</b> writes the property set <i>GeoLink</i>: name, code, your own properties such as <i>Description</i>, element, layer, source file, the coordinates of points, the length of edges and the area of faces.</li>
 <li><b>Paths are shortened.</b> Properties of a model can hold folders, for example of the source file or of a picture. In the IFC file only the name of the file is left, such as <i>...\bridge.rvt</i>, because folders can tell the name of a user or of a customer.</li>
 <li><b>Add properties...</b>: give a property another property set, name and type, for example <i>Fire rating (Identity Data)</i> as <i>FireRating</i> in <i>Pset_WallCommon</i>. Lengths, areas and volumes are converted from the units of the source file. Leave the property set empty to fill Name, Description, ObjectType or Tag of the object.</li>
 </ul>
