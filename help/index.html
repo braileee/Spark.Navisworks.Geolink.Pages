@@ -90,7 +90,7 @@
 <p>The lists, the ticked files and the next numbers belong to the open NWF, NWD or NWC file. When you open another model you see the lists of that one, and when you come back yours are there again. You do not have to save them: the app keeps them on your computer while you work.</p>
 <ul>
 <li>When you save the model in Navisworks as NWF or NWD, the lists are saved in the file too and go along with it. If others should not get them, empty the lists before you save.</li>
-<li>A new model that was never saved has no name yet. Its lists are kept as soon as you save it.</li>
+<li>A new model that was never saved has no name yet. Navisworks also takes the name away when you open a drawing or an NWC file and append another file to it. The lists stay in the panel; they are kept as soon as you save the model.</li>
 <li>Elements that are not in the model at the moment, for example because one of its files is missing, come back with it.</li>
 <li>To use rows in another model, save them as a <a href="#sets">collection</a>.</li>
 </ul>
@@ -100,7 +100,7 @@
 <ul>
 <li><b>Names</b>: the prefix and the next number for points, faces and edges, and the property that is the name of an element. <i>Name in Navisworks</i> is the normal one. Names you typed stay.</li>
 <li><b>Snap to</b>: a corner, a corner or an edge, or <i>Off</i>, which keeps the place on the surface you hit.</li>
-<li><b>System</b>: the coordinate system the model is in. Choose it once here; Export and Import take it over. When the size of the model fits a system, the app suggests it. See <a href="#systems">Coordinate systems</a>.</li>
+<li><b>System</b>: the coordinate system the model is in. The app <a href="#read-system">reads it from the DWG, DXF and IFC files</a> of the model when they have one; the line below says from which file. Otherwise choose it once here. Export and Import take it over. When the coordinates of the model fit a system, the app suggests it. See <a href="#systems">Coordinate systems</a>.</li>
 <li><b>Show in</b>: the units of the lists and of the export.</li>
 <li><b>Zoom to selected rows</b>: a row you click is shown in the model.</li>
 <li><b>Hide all names</b>: no names beside the points, faces, edges and elements. At most 500 names are shown at once.</li>
@@ -110,10 +110,10 @@
 <li><b>Colours</b>: of points, faces, edges and names in the model, of imported points, of the selected rows, of what is under the pointer, and of a line you draw. <b>More...</b> at the end of each list takes any other colour. <b>Default colours</b> puts all of them back. Points, faces and edges have their colour in DXF, DWG and IFC files too; elements keep the colour they have in the model.</li>
 </ul>
 <h3 id="file-settings">Every file has its own settings</h3>
-<p>The settings belong to the open NWF, NWD or NWC file, as its <a href="#kept">lists</a> do. When you open the file again they are there again, also the coordinate systems you chose for the model, for the last export and for the last import, and the IFC version. You do not have to choose them a second time.</p>
+<p>The settings belong to the open NWF, NWD or NWC file, as its <a href="#kept">lists</a> do. When you open the file again they are there again, also the coordinate systems of the model and of the last export, and the IFC version. You do not have to choose them a second time.</p>
 <ul>
-<li>A new file starts with the settings you used last, but without a coordinate system, because it can lie anywhere.</li>
-<li>The app keeps them on your computer while you work. When you save a model that has lists or a coordinate system as NWF or NWD, they are saved in the file too and go along with it.</li>
+<li>A new file starts with the settings you used last, but not with their coordinate system, because it can lie anywhere.</li>
+<li>The app keeps them on your computer while you work. When you save a model that has lists, or a coordinate system that you chose, as NWF or NWD, they are saved in the file too and go along with it.</li>
 <li>These are the same for all files: the theme, the place of the panel, your country, your IFC export settings and classes, the properties of your own, and the saved reading settings.</li>
 </ul>
 <h3 id="settings-files">Settings as JSON, for another computer or your team</h3>
@@ -131,6 +131,7 @@
 <tr><td>Add to lists</td><td>Puts the content after the rows of the lists. What is there already is not added again.</td></tr>
 <tr><td>Export...</td><td>Writes the collection to a file and leaves the lists as they are</td></tr>
 </table></div>
+<p id="remove-rows"><b>Remove rows</b> with the bin at the end of a row, or select several rows with <kbd>Ctrl</kbd> or <kbd>Shift</kbd> and press <kbd>Delete</kbd>. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all of them. The collection is saved at once, so the app asks first when there are more than five. Your lists and the model stay as they are. <kbd>Esc</kbd> unselects the rows; without a selection it closes the window.</p>
 <h3 id="changes">What changed since the collection was saved</h3>
 <p>The column <b>In the model</b> compares every row with the open model: <i>Unchanged</i>, <i>Not in the model</i>, or what is different, for example <i>Moved by 2 m</i>, another size, layer, name or property. <b>Only changes</b> hides the rest. A line below the name also tells when the lists have something that is not saved in the collection.</p>
 <ul>
@@ -244,13 +245,31 @@
 <ol>
 <li><b>Export</b>: the <b>source</b> is the system of the model, the <b>target</b> that of the file you write.</li>
 <li><b>Import</b>: the <b>source</b> is the system of the text file, the <b>target</b> that of the model.</li>
-<li>Navisworks does not know the system of the model, so choose it once: in the <a href="#settings">settings</a>, in the window <b>Export</b> or on the tab <b>Import</b>. It is the same setting. The app remembers it for this file, and so it does with the systems of your last export and import.</li>
+<li>Navisworks does not know the system of the model. The app <a href="#read-system">reads it from its files</a>; when they have none, choose it once: in the <a href="#settings">settings</a>, in the window <b>Export</b> or in the <b>Reading settings</b> of Import. It is the same setting everywhere, and the app remembers it for this file.</li>
+<li>The app also remembers the target of your last export for this file, and the source of every text file.</li>
 </ol>
 <p>The system of the model is also good to have without a conversion: DXF and DWG files then know <a href="#location">where they are</a>, and LandXML and IFC files name the system.</p>
+<h3 id="read-system">The system is read from the files of the model</h3>
+<p>When you open a model, the app looks into its source files. A system that they have becomes the system of the model, and the app says from which file, for example <i>Read from "road.dwg"</i>.</p>
+<div class="scroll"><table>
+<tr><th>File</th><th>What is read</th></tr>
+<tr><td>DWG, DXF</td><td>The system of <b>Geolocation</b> in AutoCAD (<code>GEOGRAPHICLOCATION</code>), or the zone in the drawing settings of Civil 3D and AutoCAD Map 3D</td></tr>
+<tr><td>IFC</td><td>IFC4 and newer: <code>IfcProjectedCRS</code>. IFC2x3: the property set <code>ePSet_ProjectedCRS</code></td></tr>
+<tr><td>NWC, NWD</td><td>They do not keep the system. The app reads the DWG, DXF or IFC file they were made from, when it is still in its folder or beside the NWC or NWD.</td></tr>
+<tr><td>RVT, DGN and others</td><td>Cannot be read: choose the system yourself.</td></tr>
+</table></div>
+<ul>
+<li><b>Your choice counts.</b> A system that you chose yourself stays, and so does <i>Not set</i>. When the files have another one, the app says so, and <b>Use</b> takes it.</li>
+<li><b>Files with different systems</b>: nothing is set. The app says which file has which system, and the window <b>Coordinate system</b> shows them at the top. Choose the one the model is in.</li>
+<li><b>Files with coordinates of their own</b>, for example near 0, can have a system all the same. It is not taken, because the model does not lie there; the app tells you.</li>
+<li>Files that are only in the cloud, for example in OneDrive, are not downloaded for this.</li>
+<li>The files are only read, never changed.</li>
+</ul>
+<h3 id="find-system">Find a system</h3>
 <p>With <b>&lt;Suggested&gt;</b> at the top of the list of countries, the window shows the systems in which the smallest and largest coordinates of your data are at a sensible place. Or choose your <b>country</b>: the window lists all its systems, with those that <b>fit your data</b> on top. The search box finds systems by name, EPSG number or area. It shows where your data would be on the earth.</p>
 <p class="note">A suggestion is only a suggestion: numbers alone cannot tell the zone or the datum. Check the place, and ask the surveyor of the project when you are not sure.</p>
 <h3 id="outside">The model is outside the area of a coordinate system</h3>
-<p>Every system is made for an area: a country, a state or a zone. The app looks where the smallest and the largest coordinates of the model lie in the chosen system. When that is outside its area, it says so and names the place: when you open the file, in the settings, in the window <b>Export</b> and on the tab <b>Import</b>. You can export all the same, but look first:</p>
+<p>Every system is made for an area: a country, a state or a zone. The app looks where the smallest and the largest coordinates of the model lie in the chosen system. When that is outside its area, it says so and names the place: when you open the file, in the settings, in the window <b>Export</b> and in the <b>Reading settings</b> of Import. You can export all the same, but look first:</p>
 <ul>
 <li>Is it the right system? A wrong zone is the usual reason. <b>Choose...</b> shows those that fit.</li>
 <li>Does the model have coordinates of its own, near 0? Then it lies in no system, and its coordinates cannot be converted. Leave the system at <i>Not set</i>.</li>
@@ -275,16 +294,25 @@
 <h2 id="place">Import: points of text files in the model</h2>
 <ol>
 <li>On the main tab <b>Import</b>, click <b>Add...</b> or drop files on the tab. It is a text file with one point on each line: CSV, TXT, XYZ and similar. Save an Excel table as CSV first.</li>
-<li>The window <b>Reading settings</b> shows the first lines. The separator, the decimal sign, the columns and the units, when a heading names them, are detected; correct them if needed. Here you also choose <b>Sphere</b> or <b>Cube</b>, the size, the units and, if needed, the <a href="#systems">coordinate system</a> of the file. Click <b>OK</b>.</li>
+<li>The window <b>Reading settings</b> shows the first lines. The separator, the decimal sign, the columns and the units, when a heading names them, are detected; correct them if needed. Here you also choose <b>Sphere</b> or <b>Cube</b>, the size and the units. If the file is in another <a href="#systems">coordinate system</a> than the model, choose the <b>source</b> (file) and the <b>target</b> (model). Click <b>OK</b>.</li>
 <li>Check the points: they are shown over the model, and a row you click is zoomed to, as on the tab Export. Lines that are not points are counted and the first one is explained. Rows you do not need: the bin, or <kbd>Delete</kbd> for the selected ones. The text file itself is not changed.</li>
 <li>Click <b>Place in model</b> and choose where the IFC file is saved.</li>
 </ol>
 <p><b>The list of files.</b> The box at the top holds all text files of this model; choose the one you want to see. <b>Rename...</b> gives it another name in the list. <b>Delete</b> takes it out of the list and, if you want, its placed points out of the model; the text file stays on the disk. <b>Settings...</b> opens the reading settings of the chosen file.</p>
+<h3 id="columns">What each column becomes</h3>
+<p>Choose it above each column in the window <b>Reading settings</b>:</p>
+<ul>
+<li><b>Name</b>, <b>X (east)</b>, <b>Y (north)</b>, <b>Z (height)</b> and <b>Description</b>: what the app needs. To swap X and Y, choose <b>X</b> above the column that is Y now; they change places.</li>
+<li><b>As it is</b>: the column keeps its heading and becomes a property of the points in the model. This is the normal choice for all other columns.</li>
+<li><b>Not used</b>: the column does not come into the model, and the list does not show it.</li>
+</ul>
+<h3 id="reading">Every text file has its own settings</h3>
+<p>Separator, columns, shape, size, units and source system belong to the text file and are kept in the list of the model. <b>Settings...</b> changes them at any time, also when the points are in the model already: they are then written and read again, and follow with their place, shape, size, unit and properties. They also follow when you choose another system for the model or another colour for imported points. Navisworks then also reads other files of the model again if they changed.</p>
 <p class="note"><b>NWC files can't save the list and the placed points.</b> Save the model as NWF or NWD in Navisworks to keep them. The model then holds the names and places of the text files, not their points: when a text file was moved or deleted, the app says so.</p>
 <p><b>Saved settings.</b> In the window <b>Reading settings</b>, <b>New...</b> keeps the choices under a name for other files of the same kind. The chosen settings are the ones that count; <b>Rename...</b> and <b>Delete</b> are for them.</p>
-<p>The app writes an IFC file with one object for each point and appends it to the open model, as Navisworks does with <i>Append</i>. Each object has the name, the coordinates, the unit and the source file of its point as properties. The points are part of the model for others only after you save it in Navisworks.</p>
+<p>The app writes an IFC file with one object for each point and appends it to the open model, as Navisworks does with <i>Append</i>. Each object has the name, the coordinates, the unit and the source file of its point as properties, and the columns that are used. The points are part of the model for others only after you save it in Navisworks.</p>
 <ul>
-<li><b>Change the points</b>: place again and choose the same IFC file. The app asks, then replaces the points. Navisworks also reads other files of the model again if they changed.</li>
+<li><b>Change the points</b>: change their <a href="#reading">settings</a>, and the points in the model follow. After you removed rows or changed the text file, place again and choose the same IFC file. The app asks, then replaces the points. Points that are inside an NWD stay as they are: change them in the NWF it was made from.</li>
 <li><b>Take the points away</b>: <b>Delete</b> beside the list of files, or delete the IFC file in the Selection Tree of Navisworks. In Navisworks 2022, and in an NWD, only the second way works. The IFC file on the disk stays until you delete it.</li>
 <li>At most 100,000 points at once; the app asks above 10,000. Without a column for Z the points are at height 0.</li>
 </ul>
@@ -323,12 +351,14 @@
 <p>Check the export units against the drawing units of Civil 3D, the order northing / easting for text files, and the coordinate systems.</p>
 <h3>Lengths or areas in the exported file are a little different</h3>
 <p>That is so when the file is in another coordinate system than the model. See <a href="#sizes">Why are sizes a little different after a conversion?</a></p>
+<h3>The app does not find the coordinate system of the model</h3>
+<p>Look whether the drawing has one: in AutoCAD the command <code>GEOGRAPHICLOCATION</code>, in Civil 3D the zone in the drawing settings. Save the drawing and open the model again. For an NWC or NWD the drawing has to be in its folder or beside it. See <a href="#read-system">what is read</a>.</p>
 <h3>AutoCAD does not show the tab Geolocation</h3>
 <p>Choose the coordinate system of the model in the <a href="#settings">settings</a> and export again. The maps need a network and an Autodesk account that is signed in.</p>
 <h3>The text file is read wrongly</h3>
-<p>Click <b>Settings...</b> on the tab Import: choose the separator, the decimal sign, the lines to skip, and what each column is. <b>Swap X and Y</b> helps when the points are mirrored to a far place.</p>
+<p>Click <b>Settings...</b> on the tab Import: choose the separator, the decimal sign, the lines to skip, and what each column is. When the points are mirrored to a far place, X and Y are swapped: choose <b>X (east)</b> above the column that is Y now.</p>
 <h3>Placed points are not where they belong</h3>
-<p>Check the units (<b>Settings...</b>) and the coordinate systems on the tab Import. If the app says that Navisworks did not put the points at their coordinates, look at <i>Options &gt; File Readers &gt; IFC</i> in Navisworks.</p>
+<p>Click <b>Settings...</b> on the tab Import and check the units and the two coordinate systems. If the app says that Navisworks did not put the points at their coordinates, look at <i>Options &gt; File Readers &gt; IFC</i> in Navisworks.</p>
 
 <h2 id="limits">Limits</h2>
 <ul>
